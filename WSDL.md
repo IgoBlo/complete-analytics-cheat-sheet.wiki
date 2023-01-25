@@ -6,7 +6,7 @@ WSDL (Web Services Description Language) - это язык описания ве
 
 ![](https://upload.wikimedia.org/wikipedia/commons/c/c2/WSDL_11vs20.png)
 
-# Пример WSDL-документа 1.0
+# Пример WSDL-документа
 Ниже приведён пример WSDL для простой сетевой службы, которая предоставляет информацию о котировках на бирже. Она поддерживает одну операцию GetLastTradePrice, которая разворачивается в сети с использованием SOAP 1.1 поверх HTTP-транспорта. Запрос включает аббревиатуру ценной бумаги строкового типа, а ответ цену дробного типа.
 
 	 <message name="GetLastTradePriceInput">
