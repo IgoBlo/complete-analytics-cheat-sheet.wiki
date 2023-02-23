@@ -133,9 +133,11 @@ id | name
 ## Задача №1
 ### Дано
 * Вывести имена всех людей, которые есть в базе данных авиакомпаний
-* Результат вывести в поле: **name**
+* Поля в результирующей таблице: **name**
 ### Решение задачи №1
-`select name from passenger;`
+```sql
+select name from passenger;
+```
 
 <details><summary>Результат выполнения №1</summary>
 <p>
@@ -178,3 +180,291 @@ id | name
 </p>
 </details>
 
+## Задача №2
+### Дано
+* Вывести названия всеx авиакомпаний
+* Поля в результирующей таблице: **name**
+### Решение задачи №2
+```sql
+select name from company;
+```
+
+<details><summary>Результат выполнения №2</summary>
+<p>
+
+|name|
+|--|
+Don_avia
+Aeroflot
+Dale_avia
+air_France
+British_AW
+
+</p>
+</details>
+
+## Задача №3
+### Дано
+* Вывести все рейсы, совершенные из Москвы
+* Поля в результирующей таблице:*
+### Решение задачи №3
+```sql
+select * from Trip
+where town_from = 'Moscow';
+```
+
+<details><summary>Результат выполнения №3</summary>
+<p>
+
+id | company | plane | town_from | town_to | time_out | time_in
+-- | -- | -- | -- | -- | -- | --
+1145 | 2 | IL-86 | Moscow | Rostov | 1900-01-01T09:35:00.000Z | 1900-01-01T11:23:00.000Z
+1182 | 1 | TU-134 | Moscow | Rostov | 1900-01-01T12:35:00.000Z | 1900-01-01T14:30:00.000Z
+1188 | 1 | TU-134 | Moscow | Rostov | 1900-01-01T22:50:00.000Z | 1900-01-02T00:48:00.000Z
+1196 | 1 | TU-154 | Moscow | Rostov | 1900-01-01T04:00:00.000Z | 1900-01-01T05:45:00.000Z
+
+</p>
+</details>
+
+## Задача №4
+### Дано
+* Вывести имена людей, которые заканчиваются на "man"
+* Поля в результирующей таблице: **name**
+### Решение задачи №4
+```SQL
+select name from Passenger
+where name like '%man';
+```
+<details><summary>Результат выполнения №4</summary>
+<p>
+
+|name|
+|--|
+Nikole Kidman
+Alan Rickman
+Gary Oldman
+
+</p>
+</details>
+
+## Задача №5
+### Дано
+* Вывести количество рейсов, совершенных на TU-134
+* Поля в результирующей таблице: **count**
+### Решение задачи №5
+```sql
+select count(plane) as count from Trip
+where plane = 'TU-134';
+```
+<details><summary>Результат выполнения №5</summary>
+<p>
+
+|count|
+|--|
+1 | 4
+
+</p>
+</details>
+
+## Задача №6
+### Дано
+* Какие компании совершали перелеты на Boeing
+* Поля в результирующей таблице: **name**
+### Решение задачи №6
+```sql
+select distinct name from Company
+join Trip on Trip.company = Company.id 
+where Trip.plane = 'Boeing';
+```
+<details><summary>Результат выполнения №6</summary>
+<p>
+
+|name|
+|--|
+air_France
+British_AW
+
+</p>
+</details>
+
+## Задача №7
+### Дано
+* Вывести все названия самолётов, на которых можно улететь в Москву (Moscow)
+* Поля в результирующей таблице: **plane**
+
+### Решение задачи №7
+```sql
+select distinct plane from Trip 
+where town_to = 'Moscow';
+```
+<details><summary>Результат выполнения №7</summary>
+<p>
+
+|plane|
+|--|
+IL-86
+TU-134
+TU-154
+
+</p>
+</details>
+
+## Задача №8
+### Дано
+* В какие города можно улететь из Парижа (Paris) и сколько времени это займёт?
+* Поля в результирующей таблице: **town_to**, **flight_time**
+### Решение задачи №8
+```sql
+select town_to, TIMEDIFF(time_in,time_out) as flight_time from Trip
+where town_from = 'Paris';
+```
+<details><summary>Результат выполнения №8</summary>
+<p>
+
+town_to | flight_time
+-- | --
+Rostov | 03:33:00
+London | 01:00:00
+
+</p>
+</details>
+
+## Задача №9
+### Дано
+* Какие компании организуют перелеты с Владивостока (Vladivostok)?
+* Поля в результирующей таблице: **name**
+### Решение задачи №9
+```sql
+select distinct name from Company 
+join Trip on Trip.company = Company.id
+where town_from = 'Vladivostok';
+```
+<details><summary>Результат выполнения №9</summary>
+<p>
+<html>
+<body>
+<!--StartFragment-->
+
+|name|
+|--|
+Dale_avia
+
+</p>
+</details>
+
+## Задача №10
+### Дано
+* 
+### Решение задачи №10
+```sql
+select * from Trip 
+where time_out between '1900-01-01 10:00:00'  and '1900-01-01 14:00:00';
+```
+<details><summary>Результат выполнения №10</summary>
+<p>
+
+id | company | plane | town_from | town_to | time_out | time_in
+-- | -- | -- | -- | -- | -- | --
+1182 | 1 | TU-134 | Moscow | Rostov | 1900-01-01T12:35:00.000Z | 1900-01-01T14:30:00.000Z
+7772 | 5 | Boeing | Singapore | London | 1900-01-01T12:00:00.000Z | 1900-01-02T02:00:00.000Z
+7774 | 5 | Boeing | Singapore | London | 1900-01-01T14:00:00.000Z | 1900-01-02T06:00:00.000Z
+
+</p>
+</details>
+
+## Задача №11
+### Дано
+* Вывести пассажиров с самым длинным именем
+* Поля в результирующей таблице: **name**
+### Решение задачи №11
+```sql
+select name from Passenger
+order by LENGTH(name) desc
+limit 1;
+```
+<details><summary>Результат выполнения №11</summary>
+<p>
+
+|name|
+|--|
+Catherine Zeta-Jones
+
+</p>
+</details>
+
+## Задача №12
+### Дано
+* Вывести id и количество пассажиров для всех прошедших полётов
+* Поля в результирующей таблице: **trip**,**count**
+### Решение задачи №12
+```sql
+select Trip.id as trip, count(Passenger.id) as count from Trip
+join Pass_in_trip on Pass_in_trip.trip = Trip.id 
+join Passenger on Passenger.id = Pass_in_trip.passenger
+group by Trip.id; 
+```
+<details><summary>Результат выполнения №12</summary>
+<p>
+
+trip | count
+-- | --
+1100 | 1
+1123 | 3
+1124 | 1
+1145 | 2
+1181 | 4
+1182 | 2
+1187 | 2
+1188 | 1
+8882 | 2
+7771 | 6
+7772 | 5
+8881 | 1
+7778 | 1
+7773 | 1
+
+</p>
+</details>
+
+## Задача №13
+### Дано
+* Вывести имена людей, у которых есть полный тёзка среди пассажиров
+* Поля в результирующей таблице: **name**
+### Решение задачи №13
+```sql
+select name from Passenger
+group by name 
+having count(name) > 1;
+```
+<details><summary>Результат выполнения №13</summary>
+<p>
+
+|name|
+|--|
+Bruce Willis
+
+</p>
+</details>
+
+## Задача №14
+### Дано
+* В какие города летал Bruce Willis
+* Поля в результирующей таблице: **town_to**
+### Решение задачи №14
+```sql
+select town_to from Trip
+join Pass_in_trip on Pass_in_trip.trip = Trip.id
+join Passenger on Pass_in_trip.passenger = Passenger.id
+where Passenger.name = 'Bruce Willis';
+```
+<details><summary>Результат выполнения №14</summary>
+<p>
+
+|town_to|
+|--|
+Paris
+Vladivostok
+Moscow
+
+</p>
+</details>
