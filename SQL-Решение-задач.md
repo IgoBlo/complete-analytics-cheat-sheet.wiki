@@ -468,3 +468,316 @@ Moscow
 
 </p>
 </details>
+
+## Задача №15
+### Дано
+* Выведите дату и время прилёта пассажира Стив Мартин (Steve Martin) в Лондон (London)
+* Поля в результирующей таблице: **time_in**
+### Решение задачи №15
+```sql
+select time_in from Trip 
+join Pass_in_trip on Trip.id = Pass_in_trip.trip 
+join Passenger on Passenger.id = Pass_in_trip.passenger 
+where Passenger.name = 'Steve Martin' and Trip.town_to = 'London';
+```
+<details><summary>Результат выполнения №15</summary>
+<p>
+
+|time_in|
+|--|
+1900-01-02T02:00:00.000Z
+
+</p>
+</details>
+
+## Задача №16
+### Дано
+* Вывести отсортированный по количеству перелетов (по убыванию) и имени (по возрастанию) список пассажиров, совершивших хотя бы 1 полет.
+* Поля в результирующей таблице: **name**, **count**
+### Решение задачи №16
+```sql
+select Passenger.name, count(*) as count from Pass_in_trip
+join Passenger on Passenger.id = Pass_in_trip.passenger
+group by Pass_in_trip.passenger  
+having count(Pass_in_trip.trip) > 0
+order by count(Pass_in_trip.trip) desc, name asc;
+```
+<details><summary>Результат выполнения №16</summary>
+<p>
+
+name | count
+-- | --
+Michael Caine | 4
+Mullah Omar | 4
+Bruce Willis | 3
+Harrison Ford | 3
+Jennifer Lopez | 3
+Kurt Russell | 3
+Nikole Kidman | 3
+Kevin Costner | 2
+Ray Liotta | 2
+Steve Martin | 2
+Alan Rickman | 1
+George Clooney | 1
+Russell Crowe | 1
+
+</p>
+</details>
+
+# Схема и таблица БД
+![image](https://user-images.githubusercontent.com/33627510/221130341-f7f338d6-b805-4656-ad0f-21fd87f39940.png)
+
+<details><summary>FamilyMembers</summary>
+<p>
+
+member_id | status | member_name | birthday
+-- | -- | -- | --
+1 | father | Headley Quincey | 1960-05-13T00:00:00.000Z
+2 | mother | Flavia Quincey | 1963-02-16T00:00:00.000Z
+3 | son | Andie Quincey | 1983-06-05T00:00:00.000Z
+4 | daughter | Lela Quincey | 1985-06-07T00:00:00.000Z
+5 | daughter | Annie Quincey | 1988-04-10T00:00:00.000Z
+6 | father | Ernest Forrest | 1961-09-11T00:00:00.000Z
+7 | mother | Constance Forrest | 1968-09-06T00:00:00.000Z
+
+</p>
+</details>
+<details><summary>Payments</summary>
+<p>
+
+payment_id | date | family_member | good | amount | unit_price
+-- | -- | -- | -- | -- | --
+1 | 2005-02-12T00:00:00.000Z | 1 | 1 | 1 | 2000
+2 | 2005-03-23T00:00:00.000Z | 2 | 1 | 1 | 2100
+3 | 2005-05-14T00:00:00.000Z | 3 | 4 | 5 | 20
+4 | 2005-07-22T00:00:00.000Z | 4 | 5 | 1 | 350
+5 | 2005-07-26T00:00:00.000Z | 4 | 7 | 2 | 150
+6 | 2005-02-20T00:00:00.000Z | 5 | 6 | 1 | 100
+7 | 2005-07-30T00:00:00.000Z | 2 | 6 | 1 | 120
+8 | 2005-09-12T00:00:00.000Z | 2 | 16 | 1 | 5500
+9 | 2005-09-30T00:00:00.000Z | 5 | 15 | 1 | 230
+10 | 2005-10-27T00:00:00.000Z | 5 | 15 | 1 | 230
+11 | 2005-11-28T00:00:00.000Z | 5 | 15 | 1 | 250
+12 | 2005-12-22T00:00:00.000Z | 5 | 15 | 1 | 250
+13 | 2005-08-11T00:00:00.000Z | 3 | 13 | 1 | 2200
+14 | 2005-10-23T00:00:00.000Z | 2 | 14 | 1 | 66000
+15 | 2005-02-03T00:00:00.000Z | 1 | 9 | 5 | 8
+16 | 2005-03-11T00:00:00.000Z | 1 | 9 | 5 | 7
+17 | 2005-03-18T00:00:00.000Z | 2 | 9 | 3 | 8
+18 | 2005-04-20T00:00:00.000Z | 1 | 9 | 8 | 8
+19 | 2005-05-13T00:00:00.000Z | 1 | 9 | 5 | 7
+20 | 2005-06-11T00:00:00.000Z | 2 | 9 | 3 | 150
+21 | 2006-01-12T00:00:00.000Z | 3 | 10 | 1 | 100
+22 | 2006-03-12T00:00:00.000Z | 1 | 5 | 3 | 10
+23 | 2005-06-05T00:00:00.000Z | 1 | 8 | 1 | 300
+24 | 2005-06-20T00:00:00.000Z | 3 | 6 | 8 | 150
+
+</p>
+</details>
+<details><summary>Goods</summary>
+<p>
+
+good_id | good_name | type
+-- | -- | --
+1 | apartment fee | 1
+2 | phone fee | 1
+3 | bread | 2
+4 | milk | 2
+5 | red caviar | 3
+6 | cinema | 4
+7 | black caviar | 3
+8 | cough tablets | 5
+9 | potato | 2
+10 | pineapples | 3
+11 | television | 8
+12 | vacuum cleaner | 8
+13 | jacket | 7
+14 | fur coat | 7
+15 | music school fee | 6
+16 | english school fee | 6
+
+</p>
+</details>
+<details><summary>GoodTypes</summary>
+<p>
+
+good_type_id | good_type_name
+-- | --
+1 | communal payments
+2 | food
+3 | delicacies
+4 | entertainment
+5 | treatment
+6 | education
+7 | clothes
+8 | equipment
+
+</p>
+</details>
+
+## Задача №17
+### Дано
+* Определить, сколько потратил в 2005 году каждый из членов семьи
+* Поля в результирующей таблице: **member_name**, **status**, **costs**
+### Решение задачи №17
+```sql
+select FamilyMembers.member_name, FamilyMembers.status, SUM(amount*unit_price) as costs from FamilyMembers
+join Payments on Payments.family_member = FamilyMembers.member_id 
+where year(Payments.date) = 2005
+group by member_name, status;
+```
+<details><summary>Результат выполнения №17</summary>
+<p>
+
+member_name | status | costs
+-- | -- | --
+Headley Quincey | father | 2474
+Flavia Quincey | mother | 74194
+Andie Quincey | son | 3500
+Lela Quincey | daughter | 650
+Annie Quincey | daughter | 1060
+
+</p>
+</details>
+
+## Задача №18
+### Дано
+* Узнать, кто старше всех в семьe
+* Поля в результирующей таблице: **member_name**
+### Решение задачи №18
+```sql
+select member_name from FamilyMembers
+order by birthday asc
+limit 1;
+```
+### Альтернативное решение задачи №18 (с вложенным запросом)
+```sql
+select member_name from FamilyMembers
+where birthday = (select MIN(birthday) from FamilyMembers);
+```
+<details><summary>Результат выполнения №18</summary>
+<p>
+
+|member_name|
+|--|
+Headley Quincey
+
+</p>
+</details>
+
+## Задача №19
+### Дано
+* Определить, кто из членов семьи покупал картошку (potato)
+* Поля в результирующей таблице: **status**
+### Решение задачи №19
+```sql
+select distinct status from FamilyMembers
+join Payments on FamilyMembers.member_id = Payments.family_member 
+join Goods on Payments.good = Goods.good_id 
+where Goods.good_name = 'potato';
+```
+<details><summary>Результат выполнения №19</summary>
+<p>
+
+|status|
+|--|
+father
+mother
+
+</p>
+</details>
+
+## Задача №20
+### Дано
+* Сколько и кто из семьи потратил на развлечения (entertainment). Вывести статус в семье, имя, сумму
+* Поля в результирующей таблице: **status**, **member_name**, **costs**
+### Решение задачи №20
+```sql
+select FamilyMembers.status, FamilyMembers.member_name, SUM(Payments.amount*Payments.unit_price) as costs from FamilyMembers
+join Payments on FamilyMembers.member_id = Payments.family_member
+join Goods on Goods.good_id = Payments.good 
+join GoodTypes on Goods.type = GoodTypes.good_type_id 
+where GoodTypes.good_type_name  = 'entertaiment'
+group by FamilyMembers.status, FamilyMembers.member_name;
+```
+<details><summary>Результат выполнения №20</summary>
+<p>
+
+
+
+</p>
+</details>
+
+## Задача №21
+### Дано
+* Определить товары, которые покупали более 1 раза
+* Поля в результирующей таблице: **good_name**
+### Решение задачи №21
+```sql
+select good_name from Goods 
+join Payments on Goods.good_id  = Payments.good
+group by Payments.good
+having count(Payments.good) > 1;
+```
+<details><summary>Результат выполнения №21</summary>
+<p>
+
+|good_name|
+|--|
+1 | apartment fee
+2 | red caviar
+3 | cinema
+4 | music school fee
+5 | potato
+
+</p>
+</details>
+
+## Задача №22
+### Дано
+* Найти имена всех матерей (mother)
+* Поля в результирующей таблице: **member_name**
+### Решение задачи №22
+```sql
+select member_name from FamilyMembers
+where status = 'mother';
+```
+<details><summary>Результат выполнения №22</summary>
+<p>
+
+|member_name|
+|--|
+Flavia Quincey
+Constance Forrest
+
+</p>
+</details>
+
+## Задача №23
+### Дано
+* Найдите самый дорогой деликатес (delicacies) и выведите его стоимость
+* Поля в результирующей таблице: **good_name**, **unit_price**
+### Решение задачи №23
+```sql
+select Goods.good_name, Payments.unit_price from Goods
+    join Payments on Goods.good_id = Payments.good 
+    join GoodTypes on Goods.type = GoodTypes.good_type_id 
+    where Payments.unit_price = 
+    (
+        select max(Payments.unit_price) from Payments 
+            join Goods on Goods.good_id = Payments.good
+            join GoodTypes on Goods.type = GoodTypes.good_type_id 
+            where GoodTypes.good_type_name = 'delicacies'
+    );
+```
+<details><summary>Результат выполнения №23</summary>
+<p>
+
+good_name | unit_price
+-- | --
+red caviar | 350
+
+</p>
+</details>
+
+
