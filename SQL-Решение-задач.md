@@ -210,7 +210,7 @@ British_AW
 ### Решение задачи №3
 ```sql
 select * from Trip
-where town_from = 'Moscow';
+    where town_from = 'Moscow';
 ```
 
 <details><summary>Результат выполнения №3</summary>
@@ -233,7 +233,7 @@ id | company | plane | town_from | town_to | time_out | time_in
 ### Решение задачи №4
 ```SQL
 select name from Passenger
-where name like '%man';
+    where name like '%man';
 ```
 <details><summary>Результат выполнения №4</summary>
 <p>
@@ -254,7 +254,7 @@ Gary Oldman
 ### Решение задачи №5
 ```sql
 select count(plane) as count from Trip
-where plane = 'TU-134';
+    where plane = 'TU-134';
 ```
 <details><summary>Результат выполнения №5</summary>
 <p>
@@ -273,8 +273,8 @@ where plane = 'TU-134';
 ### Решение задачи №6
 ```sql
 select distinct name from Company
-join Trip on Trip.company = Company.id 
-where Trip.plane = 'Boeing';
+    join Trip on Trip.company = Company.id 
+    where Trip.plane = 'Boeing';
 ```
 <details><summary>Результат выполнения №6</summary>
 <p>
@@ -295,7 +295,7 @@ British_AW
 ### Решение задачи №7
 ```sql
 select distinct plane from Trip 
-where town_to = 'Moscow';
+    where town_to = 'Moscow';
 ```
 <details><summary>Результат выполнения №7</summary>
 <p>
@@ -316,7 +316,7 @@ TU-154
 ### Решение задачи №8
 ```sql
 select town_to, TIMEDIFF(time_in,time_out) as flight_time from Trip
-where town_from = 'Paris';
+    where town_from = 'Paris';
 ```
 <details><summary>Результат выполнения №8</summary>
 <p>
@@ -336,8 +336,8 @@ London | 01:00:00
 ### Решение задачи №9
 ```sql
 select distinct name from Company 
-join Trip on Trip.company = Company.id
-where town_from = 'Vladivostok';
+    join Trip on Trip.company = Company.id
+    where town_from = 'Vladivostok';
 ```
 <details><summary>Результат выполнения №9</summary>
 <p>
@@ -358,7 +358,7 @@ Dale_avia
 ### Решение задачи №10
 ```sql
 select * from Trip 
-where time_out between '1900-01-01 10:00:00'  and '1900-01-01 14:00:00';
+    where time_out between '1900-01-01 10:00:00'  and '1900-01-01 14:00:00';
 ```
 <details><summary>Результат выполнения №10</summary>
 <p>
@@ -379,8 +379,8 @@ id | company | plane | town_from | town_to | time_out | time_in
 ### Решение задачи №11
 ```sql
 select name from Passenger
-order by LENGTH(name) desc
-limit 1;
+    order by LENGTH(name) desc
+    limit 1;
 ```
 <details><summary>Результат выполнения №11</summary>
 <p>
@@ -399,9 +399,9 @@ Catherine Zeta-Jones
 ### Решение задачи №12
 ```sql
 select Trip.id as trip, count(Passenger.id) as count from Trip
-join Pass_in_trip on Pass_in_trip.trip = Trip.id 
-join Passenger on Passenger.id = Pass_in_trip.passenger
-group by Trip.id; 
+    join Pass_in_trip on Pass_in_trip.trip = Trip.id 
+    join Passenger on Passenger.id = Pass_in_trip.passenger
+    group by Trip.id; 
 ```
 <details><summary>Результат выполнения №12</summary>
 <p>
@@ -433,8 +433,8 @@ trip | count
 ### Решение задачи №13
 ```sql
 select name from Passenger
-group by name 
-having count(name) > 1;
+    group by name 
+    having count(name) > 1;
 ```
 <details><summary>Результат выполнения №13</summary>
 <p>
@@ -453,9 +453,9 @@ Bruce Willis
 ### Решение задачи №14
 ```sql
 select town_to from Trip
-join Pass_in_trip on Pass_in_trip.trip = Trip.id
-join Passenger on Pass_in_trip.passenger = Passenger.id
-where Passenger.name = 'Bruce Willis';
+    join Pass_in_trip on Pass_in_trip.trip = Trip.id
+    join Passenger on Pass_in_trip.passenger = Passenger.id
+    where Passenger.name = 'Bruce Willis';
 ```
 <details><summary>Результат выполнения №14</summary>
 <p>
@@ -476,9 +476,9 @@ Moscow
 ### Решение задачи №15
 ```sql
 select time_in from Trip 
-join Pass_in_trip on Trip.id = Pass_in_trip.trip 
-join Passenger on Passenger.id = Pass_in_trip.passenger 
-where Passenger.name = 'Steve Martin' and Trip.town_to = 'London';
+    join Pass_in_trip on Trip.id = Pass_in_trip.trip 
+    join Passenger on Passenger.id = Pass_in_trip.passenger 
+    where Passenger.name = 'Steve Martin' and Trip.town_to = 'London';
 ```
 <details><summary>Результат выполнения №15</summary>
 <p>
@@ -497,10 +497,10 @@ where Passenger.name = 'Steve Martin' and Trip.town_to = 'London';
 ### Решение задачи №16
 ```sql
 select Passenger.name, count(*) as count from Pass_in_trip
-join Passenger on Passenger.id = Pass_in_trip.passenger
-group by Pass_in_trip.passenger  
-having count(Pass_in_trip.trip) > 0
-order by count(Pass_in_trip.trip) desc, name asc;
+    join Passenger on Passenger.id = Pass_in_trip.passenger
+    group by Pass_in_trip.passenger  
+    having count(Pass_in_trip.trip) > 0
+    order by count(Pass_in_trip.trip) desc, name asc;
 ```
 <details><summary>Результат выполнения №16</summary>
 <p>
@@ -622,9 +622,9 @@ good_type_id | good_type_name
 ### Решение задачи №17
 ```sql
 select FamilyMembers.member_name, FamilyMembers.status, SUM(amount*unit_price) as costs from FamilyMembers
-join Payments on Payments.family_member = FamilyMembers.member_id 
-where year(Payments.date) = 2005
-group by member_name, status;
+    join Payments on Payments.family_member = FamilyMembers.member_id 
+    where year(Payments.date) = 2005
+    group by member_name, status;
 ```
 <details><summary>Результат выполнения №17</summary>
 <p>
@@ -647,13 +647,13 @@ Annie Quincey | daughter | 1060
 ### Решение задачи №18
 ```sql
 select member_name from FamilyMembers
-order by birthday asc
-limit 1;
+    order by birthday asc
+    limit 1;
 ```
 ### Альтернативное решение задачи №18 (с вложенным запросом)
 ```sql
 select member_name from FamilyMembers
-where birthday = (select MIN(birthday) from FamilyMembers);
+    where birthday = (select MIN(birthday) from FamilyMembers);
 ```
 <details><summary>Результат выполнения №18</summary>
 <p>
@@ -672,9 +672,9 @@ Headley Quincey
 ### Решение задачи №19
 ```sql
 select distinct status from FamilyMembers
-join Payments on FamilyMembers.member_id = Payments.family_member 
-join Goods on Payments.good = Goods.good_id 
-where Goods.good_name = 'potato';
+    join Payments on FamilyMembers.member_id = Payments.family_member 
+    join Goods on Payments.good = Goods.good_id 
+    where Goods.good_name = 'potato';
 ```
 <details><summary>Результат выполнения №19</summary>
 <p>
@@ -694,11 +694,11 @@ mother
 ### Решение задачи №20
 ```sql
 select FamilyMembers.status, FamilyMembers.member_name, SUM(Payments.amount*Payments.unit_price) as costs from FamilyMembers
-join Payments on FamilyMembers.member_id = Payments.family_member
-join Goods on Goods.good_id = Payments.good 
-join GoodTypes on Goods.type = GoodTypes.good_type_id 
-where GoodTypes.good_type_name  = 'entertaiment'
-group by FamilyMembers.status, FamilyMembers.member_name;
+    join Payments on FamilyMembers.member_id = Payments.family_member
+    join Goods on Goods.good_id = Payments.good 
+    join GoodTypes on Goods.type = GoodTypes.good_type_id 
+    where GoodTypes.good_type_name  = 'entertaiment'
+    group by FamilyMembers.status, FamilyMembers.member_name;
 ```
 <details><summary>Результат выполнения №20</summary>
 <p>
@@ -715,9 +715,9 @@ group by FamilyMembers.status, FamilyMembers.member_name;
 ### Решение задачи №21
 ```sql
 select good_name from Goods 
-join Payments on Goods.good_id  = Payments.good
-group by Payments.good
-having count(Payments.good) > 1;
+    join Payments on Goods.good_id  = Payments.good
+    group by Payments.good
+    having count(Payments.good) > 1;
 ```
 <details><summary>Результат выполнения №21</summary>
 <p>
@@ -740,7 +740,7 @@ having count(Payments.good) > 1;
 ### Решение задачи №22
 ```sql
 select member_name from FamilyMembers
-where status = 'mother';
+    where status = 'mother';
 ```
 <details><summary>Результат выполнения №22</summary>
 <p>
@@ -780,4 +780,259 @@ red caviar | 350
 </p>
 </details>
 
+## Задача №24
+### Дано
+* Определить кто и сколько потратил в июне 2005
+* Поля в результирующей таблице: **member_name**, **costs**
+### Решение задачи №24
+```sql
+select FamilyMembers.member_name, SUM(Payments.amount*Payments.unit_price) as costs from FamilyMembers
+    join Payments on FamilyMembers.member_id = Payments.family_member 
+    where year(Payments.date) = 2005 and month(Payments.date) = 06
+    group by member_name;
+```
+<details><summary>Результат выполнения №24</summary>
+<p>
 
+member_name | costs
+-- | --
+Flavia Quincey | 450
+Headley Quincey | 300
+Andie Quincey | 1200
+
+</p>
+</details>
+
+## Задача №25
+### Дано
+* Определить, какие товары не покупались в 2005 году
+* Поля в результирующей таблице: **good_name**
+### Решение задачи №25
+```sql
+select distinct good_name from Goods 
+    where good_id not in 
+    (
+        select good from Payments where year(date) = 2005
+    );
+```
+<details><summary>Результат выполнения №25</summary>
+<p>
+
+|good_name|
+|--|
+phone fee
+bread
+pineapples
+television
+vacuum cleaner
+
+</p>
+</details>
+
+## Задача №26
+### Дано
+* Определить группы товаров, которые не приобретались в 2005 году
+* Поля в результирующей таблице: **good_type_name**
+### Решение задачи №26
+```sql
+select good_type_name from GoodTypes
+    where good_type_id not in 
+    (
+        select type from Goods 
+            join Payments on Goods.good_id = Payments.good
+            where year(Payments.date) = 2005
+    );
+```
+<details><summary>Результат выполнения №26</summary>
+<p>
+
+|good_type_name|
+|--|
+equipment
+
+</p>
+</details>
+
+## Задача №27
+### Дано
+* Узнать, сколько потрачено на каждую из групп товаров в 2005 году. Вывести название группы и сумму
+* Поля в результирующей таблице: **good_type_name**, **costs**
+### Решение задачи №27
+```sql
+select GoodTypes.good_type_name, sum(Payments.amount*Payments.unit_price) as costs from GoodTypes
+    join Goods on Goods.type = GoodTypes.good_type_id 
+    join Payments on Payments.good = Goods.good_id 
+    where year(date) = 2005
+    group by GoodTypes.good_type_name; 
+```
+<details><summary>Результат выполнения №27</summary>
+<p>
+
+good_type_name | costs
+-- | --
+communal payments | 4100
+food | 748
+delicacies | 650
+entertainment | 1420
+education | 6460
+clothes | 68200
+treatment | 300
+
+</p>
+</details>
+
+## Задача №28
+Тут снова используется описанная [https://github.com/IgoBlo/complete-analytics-cheat-sheet/wiki/SQL-%D0%A0%D0%B5%D1%88%D0%B5%D0%BD%D0%B8%D0%B5-%D0%B7%D0%B0%D0%B4%D0%B0%D1%87/_edit#%D1%81%D1%85%D0%B5%D0%BC%D0%B0-%D0%B8-%D1%82%D0%B0%D0%B1%D0%BB%D0%B8%D1%86%D1%8B-%D0%B1%D0%B4](в начале статьи база авиакомпании)
+### Дано
+* Сколько рейсов совершили авиакомпании с Ростова (Rostov) в Москву (Moscow) ?
+* Поля в результирующей таблице: **count**
+### Решение задачи №28
+```sql
+select count(*) as count from Trip
+    where town_from = 'Rostov' and town_to = 'Moscow';
+```
+<details><summary>Результат выполнения №28</summary>
+<p>
+
+|count|
+|--|
+4
+
+</p>
+</details>
+
+## Задача №29
+### Дано
+* Выведите _уникальные_ имена пассажиров улетевших в Москву (Moscow) на самолете TU-134
+* Поля в результирующей таблице: **name**
+### Решение задачи №29
+```sql
+select distinct name from Passenger
+    join Pass_in_trip on Pass_in_trip.passenger = Passenger.id
+    join Trip on Pass_in_trip.trip = Trip.id 
+    where Trip.plane = 'TU-134' and Trip.town_to = 'Moscow';
+```
+<details><summary>Результат выполнения №29</summary>
+<p>
+
+|name|
+|--|
+Bruce Willis
+Ray Liotta
+Nikole Kidman
+Jennifer Lopez
+Kurt Russell
+
+</p>
+</details>
+
+## Задача №30
+### Дано
+* Выведите нагруженность (число пассажиров) каждого рейса (trip). Результат вывести в отсортированном виде по убыванию нагруженности.
+* Поля в результирующей таблице: **trip**, **count**
+### Решение задачи №30
+```sql
+select trip, count(passenger) as count from Pass_in_trip
+    group by trip
+    order by count desc;
+```
+<details><summary>Результат выполнения №30</summary>
+<p>
+
+trip | count
+-- | --
+7771 | 6
+7772 | 5
+1181 | 4
+1123 | 3
+1187 | 2
+8882 | 2
+1145 | 2
+1182 | 2
+1188 | 1
+1100 | 1
+1124 | 1
+8881 | 1
+7778 | 1
+7773 | 1
+
+</p>
+</details>
+
+## Задача №31
+Снова используется [база с семейными покупками ](https://github.com/IgoBlo/complete-analytics-cheat-sheet/wiki/SQL-%D0%A0%D0%B5%D1%88%D0%B5%D0%BD%D0%B8%D0%B5-%D0%B7%D0%B0%D0%B4%D0%B0%D1%87/_edit#%D1%81%D1%85%D0%B5%D0%BC%D0%B0-%D0%B8-%D1%82%D0%B0%D0%B1%D0%BB%D0%B8%D1%86%D0%B0-%D0%B1%D0%B4)
+### Дано
+* Вывести всех членов семьи с фамилией Quincey.
+* Поля в результирующей таблице: *
+### Решение задачи №31
+```sql
+select * from FamilyMembers
+    where member_name like '%Quincey%';
+```
+<details><summary>Результат выполнения №31</summary>
+<p>
+
+member_id | status | member_name | birthday
+-- | -- | -- | --
+1 | father | Headley Quincey | 1960-05-13T00:00:00.000Z
+2 | mother | Flavia Quincey | 1963-02-16T00:00:00.000Z
+3 | son | Andie Quincey | 1983-06-05T00:00:00.000Z
+4 | daughter | Lela Quincey | 1985-06-07T00:00:00.000Z
+5 | daughter | Annie Quincey | 1988-04-10T00:00:00.000Z
+
+</p>
+</details>
+
+## Задача №32
+### Дано
+* Вывести средний возраст людей (в годах), хранящихся в базе данных. Результат округлите до целого в меньшую сторону.
+* Поля в результирующей таблице: **age**
+### Решение задачи №32
+```sql
+select floor(avg(floor(datediff(now(), birthday)/365.25))) as age from FamilyMembers;
+```
+<details><summary>Результат выполнения №32</summary>
+<p>
+
+|age|
+|--|
+49
+
+</p>
+</details>
+
+## Задача №33
+### Дано
+* Найдите среднюю стоимость икры. В базе данных хранятся данные о покупках красной (red caviar) и черной икры (black caviar).
+* Поля в результирующей таблице: **cost**
+### Решение задачи №33
+```sql
+select avg(unit_price) as cost from Payments
+    join Goods on Goods.good_id = Payments.good
+    where good_name in ('red caviar','black caviar');
+```
+<details><summary>Результат выполнения №33</summary>
+<p>
+
+|cost|
+|--|
+170
+
+</p>
+</details>
+
+![image](https://user-images.githubusercontent.com/33627510/221286060-37d8db33-a47f-40c5-938e-c5488a509f3f.png)
+
+## Задача №34
+### Дано
+* 
+### Решение задачи №34
+```sql
+
+```
+<details><summary>Результат выполнения №34</summary>
+<p>
+
+
+</p>
+</details>
