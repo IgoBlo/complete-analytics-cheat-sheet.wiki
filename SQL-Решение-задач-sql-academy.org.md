@@ -524,7 +524,7 @@ Russell Crowe | 1
 </p>
 </details>
 
-# Схема и таблица БД
+# Схема и таблицы БД
 ![image](https://user-images.githubusercontent.com/33627510/221130341-f7f338d6-b805-4656-ad0f-21fd87f39940.png)
 
 <details><summary>FamilyMembers</summary>
@@ -1021,6 +1021,7 @@ select avg(unit_price) as cost from Payments
 </p>
 </details>
 
+# Схема и таблицы БД
 ![image](https://user-images.githubusercontent.com/33627510/221286060-37d8db33-a47f-40c5-938e-c5488a509f3f.png)
 
 <details><summary>Timepair</summary>
@@ -1446,293 +1447,670 @@ select count(*) as count from Student
 
 ## Задача №39
 ### Дано
-* 
+* Сколько обучающихся в 10 B классе ?
+* Поля в результирующей таблице: **count**
 ### Решение задачи №39
 ```sql
-
+select count(*) as count from Student_in_class
+    join Class on Class.id = Student_in_class.class
+    where Class.name = '10 B';
 ```
 <details><summary>Результат выполнения №39</summary>
 <p>
 
-
+|count|
+|--|
+11
 
 </p>
 </details>
 
 ## Задача №40
 ### Дано
-* 
+* Выведите название предметов, которые преподает Ромашкин П.П. (Romashkin P.P.) ?
+* Поля в результирующей таблице: **subjects**
 ### Решение задачи №40
 ```sql
-
+select Subject.name as subjects from Subject
+    join Schedule on Schedule.subject = Subject.id
+    join Teacher on Teacher.id = Schedule.teacher
+    where Teacher.last_name = 'Romashkin';
 ```
 <details><summary>Результат выполнения №40</summary>
 <p>
 
-
+|subjects|
+|--|
+Physical Culture
+Robotics
 
 </p>
 </details>
 
 ## Задача №41
 ### Дано
-* 
+* Во сколько начинается 4-ый учебный предмет по расписанию ?
+* Поля в результирующей таблице: **start_pair**
 ### Решение задачи №41
 ```sql
-
+select distinct start_pair from Timepair
+    join Schedule on Timepair.id = Schedule.number_pair 
+    where number_pair = 4;
 ```
 <details><summary>Результат выполнения №41</summary>
 <p>
 
-
+|start_pair|
+|--|
+11:05:00
 
 </p>
 </details>
 
-
 ## Задача №42
 ### Дано
-* 
+* Сколько времени обучающийся будет находиться в школе, учась со 2-го по 4-ый уч. предмет ?
+* Поля в результирующей таблице: **time**
 ### Решение задачи №42
 ```sql
-
+select time
+    (
+        (
+            select end_pair from Timepair 
+            where id =4
+        )
+        -
+        (
+            select start_pair from Timepair 
+            where id =2
+        )
+    ) as time from Timepair limit 1
 ```
 <details><summary>Результат выполнения №42</summary>
 <p>
 
-
+|time|
+|--|
+02:30:00
 
 </p>
 </details>
 
 ## Задача №43
 ### Дано
-* 
+* Выведите фамилии преподавателей, которые ведут физическую культуру (Physical Culture). Отcортируйте преподавателей по фамилии.
+* Поля в результирующей таблице: **last_name**
 ### Решение задачи №43
 ```sql
-
+select last_name from Teacher 
+    join Schedule on Schedule.teacher = Teacher.id 
+    join Subject on Subject.id = Schedule.subject 
+    where Subject.name = 'Physical Culture'
+    order by last_name asc;
 ```
 <details><summary>Результат выполнения №43</summary>
 <p>
 
-
+|last_name|
+|--|
+Romashkin
+Vaulina
 
 </p>
 </details>
 
 ## Задача №44
 ### Дано
-* 
+* Найдите максимальный возраст (колич. лет) среди обучающихся 10 классов ?
+* Поля в результирующей таблице: **max_year**
 ### Решение задачи №44
 ```sql
-
+select max(round(datediff(now(), Student.birthday)/365.25)) as max_year from Student 
+    join Student_in_class on Student.id = Student_in_class.student 
+    join Class on Student_in_class.class = Class.id 
+    where Class.name like '%10%';
 ```
 <details><summary>Результат выполнения №44</summary>
 <p>
 
-
+|max_year|
+|--|
+22
 
 </p>
 </details>
 
 ## Задача №45
 ### Дано
-* 
+* Какой(ие) кабинет(ы) пользуются самым большим спросом?
+* Поля в результирующей таблице: **classroom**
 ### Решение задачи №45
 ```sql
-
+select classroom from Schedule
+    group by classroom
+    having count(classroom) = 
+        (
+            select count(classroom) from Schedule 
+                group by classroom
+                order by count(classroom) desc 
+                limit 1
+        );
 ```
 <details><summary>Результат выполнения №45</summary>
 <p>
 
-
+|classroom|
+|--|
+43
+53
 
 </p>
 </details>
 
 ## Задача №46
 ### Дано
-* 
+* В каких классах введет занятия преподаватель "Krauze" ?
+* Поля в результирующей таблице: **name**
 ### Решение задачи №46
 ```sql
-
+select distinct Class.name from Class 
+    join Schedule on Class.id = Schedule.class 
+    join Teacher on Schedule.teacher = Teacher.id 
+    where Teacher.last_name = 'Krauze';
 ```
 <details><summary>Результат выполнения №46</summary>
 <p>
 
-
+|name|
+|--|
+11 A
+11 B
 
 </p>
 </details>
 
 ## Задача №47
 ### Дано
-* 
+* Сколько занятий провел Krauze 30 августа 2019 г.?
+* Поля в результирующей таблице: **count**
 ### Решение задачи №47
 ```sql
-
+select count(*) as count from Schedule 
+    join Teacher on Schedule.teacher = Teacher.id
+    where Schedule.date = '2019-08-30' and Teacher.last_name = 'Krauze';
 ```
 <details><summary>Результат выполнения №47</summary>
 <p>
 
-
+|count|
+|--|
+3
 
 </p>
 </details>
 
 ## Задача №48
 ### Дано
-* 
+* Выведите заполненность классов в порядке убывания
+* Поля в результирующей таблице: **name**, **count**
 ### Решение задачи №48
 ```sql
-
+select distinct Class.name, count(student) as count from Student_in_class
+    join Class on Student_in_class.class = Class.id
+    group by Class.name 
+    order by count desc;
 ```
 <details><summary>Результат выполнения №48</summary>
 <p>
 
-
+name | count
+-- | --
+11 A | 13
+11 B | 11
+10 B | 11
+10 A | 10
+9 B | 9
+9 C | 8
+9 A | 8
+8 B | 7
+8 A | 7
 
 </p>
 </details>
 
 ## Задача №49
 ### Дано
-* 
+* Какой процент обучающихся учится в 10 A классе ?
+* Поля в результирующей таблице: **percent**
 ### Решение задачи №49
 ```sql
-
+select distinct
+    (
+        (
+            select count(*) from Student_in_class
+                join Class on Class.id = Student_in_class.class
+                where Class.name = '10 A'
+        )/(
+            select count(*) from Student
+        ) * 100
+    ) as percent from Student_in_class;
 ```
 <details><summary>Результат выполнения №49</summary>
 <p>
 
-
+|percent|
+|--|
+11.9048
 
 </p>
 </details>
 
 ## Задача №50
 ### Дано
-* 
+* Какой процент обучающихся родился в 2000 году? Результат округлить до целого в меньшую сторону.
+* Поля в результирующей таблице: **percent**
 ### Решение задачи №50
 ```sql
-
+select distinct 
+    (
+        floor
+            (
+                (
+                    select count(*) from Student 
+                    where year(birthday) = '2000'
+                ) / (
+                        select count(*) from student
+                    ) * 100
+            )
+    ) 
+    as percent from Student;
 ```
 <details><summary>Результат выполнения №50</summary>
 <p>
 
-
+|percent|
+|--|
+15
 
 </p>
 </details>
 
 ## Задача №51
+Снова используется база [с покупками членов семей](https://github.com/IgoBlo/complete-analytics-cheat-sheet/wiki/SQL-%D0%A0%D0%B5%D1%88%D0%B5%D0%BD%D0%B8%D0%B5-%D0%B7%D0%B0%D0%B4%D0%B0%D1%87/_edit#%D1%81%D1%85%D0%B5%D0%BC%D0%B0-%D0%B8-%D1%82%D0%B0%D0%B1%D0%BB%D0%B8%D1%86%D0%B0-%D0%B1%D0%B4)
 ### Дано
-* 
+* Добавьте товар с именем "Cheese" и типом "food" в список товаров (Goods).
+* В качестве первичного ключа (good_id) укажите количество записей в таблице + 1.
 ### Решение задачи №51
 ```sql
-
+insert into Goods
+values ((select count(*)+1 from Goods as a) ,'Cheese' ,(select good_type_id from GoodTypes where good_type_name='food'));
 ```
 <details><summary>Результат выполнения №51</summary>
 <p>
 
-
+good_id | good_name | type
+-- | -- | --
+1 | apartment fee | 1
+2 | phone fee | 1
+3 | bread | 2
+4 | milk | 2
+5 | red caviar | 3
+6 | cinema | 4
+7 | black caviar | 3
+8 | cough tablets | 5
+9 | potato | 2
+10 | pineapples | 3
+11 | television | 8
+12 | vacuum cleaner | 8
+13 | jacket | 7
+14 | fur coat | 7
+15 | music school fee | 6
+16 | english school fee | 6
+17 | Cheese | 2
 
 </p>
 </details>
 
 ## Задача №52
 ### Дано
-* 
+* Добавьте в список типов товаров (GoodTypes) новый тип "auto".
+* В качестве первичного ключа (good_type_id) укажите количество записей в таблице + 1.
 ### Решение задачи №52
 ```sql
-
+insert into GoodTypes
+values ((select count(*) from GoodTypes as a)+1, 'auto');
 ```
 <details><summary>Результат выполнения №52</summary>
 <p>
 
-
+good_type_id | good_type_name
+-- | --
+1 | communal payments
+2 | food
+3 | delicacies
+4 | entertainment
+5 | treatment
+6 | education
+7 | clothes
+8 | equipment
+9 | auto
 
 </p>
 </details>
 
 ## Задача №53
 ### Дано
-* 
+* Измените имя "Andie Quincey" на новое "Andie Anthony".
 ### Решение задачи №53
 ```sql
-
+update FamilyMembers
+set member_name = 'Andie Anthony'
+where member_name = 'Andie Quincey';
 ```
 <details><summary>Результат выполнения №53</summary>
 <p>
 
-
+member_id | status | member_name | birthday
+-- | -- | -- | --
+1 | father | Headley Quincey | 1960-05-13T00:00:00.000Z
+2 | mother | Flavia Quincey | 1963-02-16T00:00:00.000Z
+3 | son | Andie Anthony | 1983-06-05T00:00:00.000Z
+4 | daughter | Lela Quincey | 1985-06-07T00:00:00.000Z
+5 | daughter | Annie Quincey | 1988-04-10T00:00:00.000Z
+6 | father | Ernest Forrest | 1961-09-11T00:00:00.000Z
+7 | mother | Constance Forrest | 1968-09-06T00:00:00.000Z
 
 </p>
 </details>
 
 ## Задача №54
 ### Дано
-* 
+* Удалить всех членов семьи с фамилией "Quincey".
 ### Решение задачи №54
 ```sql
-
+delete from FamilyMembers
+where member_name like '%Quincey';
 ```
 <details><summary>Результат выполнения №54</summary>
 <p>
 
-
+member_id | status | member_name | birthday
+-- | -- | -- | --
+6 | father | Ernest Forrest | 1961-09-11T00:00:00.000Z
+7 | mother | Constance Forrest | 1968-09-06T00:00:00.000Z
 
 </p>
 </details>
 
 ## Задача №55
 ### Дано
-* 
+* Удалить компании, совершившие наименьшее количество рейсов.
 ### Решение задачи №55
 ```sql
-
+delete from Company
+where id in
+    (
+        select company from Trip
+        group by company
+        having count(id) = 
+            (
+                select min(count) from (select count(id) as count from Trip group by company) as a
+            )
+    );
 ```
 <details><summary>Результат выполнения №55</summary>
 <p>
 
-
+id | name
+-- | --
+1 | Don_avia
+5 | British_AW
 
 </p>
 </details>
 
 ## Задача №56
 ### Дано
-* 
+* Удалить все перелеты, совершенные из Москвы (Moscow).
 ### Решение задачи №56
 ```sql
-
+delete from Trip 
+where town_from = 'Moscow';
 ```
 <details><summary>Результат выполнения №56</summary>
 <p>
 
-
+id | company | plane | town_from | town_to | time_out | time_in
+-- | -- | -- | -- | -- | -- | --
+1100 | 4 | Boeing | Rostov | Paris | 1900-01-01T14:30:00.000Z | 1900-01-01T17:50:00.000Z
+1101 | 4 | Boeing | Paris | Rostov | 1900-01-01T08:12:00.000Z | 1900-01-01T11:45:00.000Z
+1123 | 3 | TU-154 | Rostov | Vladivostok | 1900-01-01T16:20:00.000Z | 1900-01-02T03:40:00.000Z
+1124 | 3 | TU-154 | Vladivostok | Rostov | 1900-01-01T09:00:00.000Z | 1900-01-01T19:50:00.000Z
+1146 | 2 | IL-86 | Rostov | Moscow | 1900-01-01T17:55:00.000Z | 1900-01-01T20:01:00.000Z
+1181 | 1 | TU-134 | Rostov | Moscow | 1900-01-01T06:12:00.000Z | 1900-01-01T08:01:00.000Z
+1187 | 1 | TU-134 | Rostov | Moscow | 1900-01-01T15:42:00.000Z | 1900-01-01T17:39:00.000Z
+1195 | 1 | TU-154 | Rostov | Moscow | 1900-01-01T23:30:00.000Z | 1900-01-02T01:11:00.000Z
+7771 | 5 | Boeing | London | Singapore | 1900-01-01T01:00:00.000Z | 1900-01-01T11:00:00.000Z
+7772 | 5 | Boeing | Singapore | London | 1900-01-01T12:00:00.000Z | 1900-01-02T02:00:00.000Z
+7773 | 5 | Boeing | London | Singapore | 1900-01-01T03:00:00.000Z | 1900-01-01T13:00:00.000Z
+7774 | 5 | Boeing | Singapore | London | 1900-01-01T14:00:00.000Z | 1900-01-02T06:00:00.000Z
+7775 | 5 | Boeing | London | Singapore | 1900-01-01T09:00:00.000Z | 1900-01-01T20:00:00.000Z
+7776 | 5 | Boeing | Singapore | London | 1900-01-01T18:00:00.000Z | 1900-01-02T08:00:00.000Z
+7777 | 5 | Boeing | London | Singapore | 1900-01-01T18:00:00.000Z | 1900-01-02T06:00:00.000Z
+7778 | 5 | Boeing | Singapore | London | 1900-01-01T22:00:00.000Z | 1900-01-02T12:00:00.000Z
+8881 | 5 | Boeing | London | Paris | 1900-01-01T03:00:00.000Z | 1900-01-01T04:00:00.000Z
+8882 | 5 | Boeing | Paris | London | 1900-01-01T22:00:00.000Z | 1900-01-01T23:00:00.000Z
 
 </p>
 </details>
 
 ## Задача №57
+Снова работаем с [базой расписания занятий учеников](https://github.com/IgoBlo/complete-analytics-cheat-sheet/wiki/SQL-%D0%A0%D0%B5%D1%88%D0%B5%D0%BD%D0%B8%D0%B5-%D0%B7%D0%B0%D0%B4%D0%B0%D1%87/_edit#%D1%81%D1%85%D0%B5%D0%BC%D0%B0-%D0%B8-%D1%82%D0%B0%D0%B1%D0%BB%D0%B8%D1%86%D1%8B-%D0%B1%D0%B4-2)
 ### Дано
-* 
+* Перенести расписание всех занятий на 30 мин. вперед.
 ### Решение задачи №57
 ```sql
-
+update Timepair
+set start_pair = adddate(start_pair, interval 30 minute),
+    end_pair = adddate(end_pair, interval 30 minute);
 ```
 <details><summary>Результат выполнения №57</summary>
 <p>
 
+id | start_pair | end_pair
+-- | -- | --
+1 | 09:00:00 | 09:45:00
+2 | 09:50:00 | 10:35:00
+3 | 10:45:00 | 11:30:00
+4 | 11:35:00 | 12:20:00
+5 | 13:20:00 | 14:05:00
+6 | 14:10:00 | 14:55:00
+7 | 15:05:00 | 15:50:00
+8 | 15:55:00 | 16:40:00
 
+</p>
+</details>
+
+#Схема и таблицы БД
+
+![image](https://user-images.githubusercontent.com/33627510/221378533-02e4df0e-9aaa-4044-99a9-36b010da5f85.png)
+
+<details><summary>Users</summary>
+<p>
+
+id | name | email | email_verified_at | password | phone_number
+-- | -- | -- | -- | -- | --
+1 | Bruce Willis | barjam@hotmail.com | 2016-07-05T12:20:49.000Z | o8sdffsmgtswxjvxxl31 | +1 202 555 0128
+2 | George Clooney | tellis@me.com | 2016-02-22T00:17:42.000Z | sx8pav3ggtvfwdz1yte7 | +1 202 555 0145
+3 | Kevin Costner | metzzo@hotmail.com | 2016-03-26T00:01:52.000Z | l51q47urv4hbqqa5f87g | +1 202 555 0197
+4 | Donald Sutherland | ralamosm@verizon.net | 2016-11-03T13:01:34.000Z | pj2625765oehrlpk6lo4 | +1 202 555 0161
+5 | Jennifer Lopez | barjam@hotmail.com | 2016-03-02T09:35:57.000Z | c70n1nz39ggc9881ybst | +1 202 555 0145
+6 | Ray Liotta | jdhedden@comcast.net | 2017-02-24T04:08:45.000Z | qpnuvi7mndgl1qmxgdl1 | +1 202 555 0166
+7 | Samuel L. Jackson | moonlapse@outlook.com | 2018-07-19T11:16:13.000Z | i6yvht95527z3idgqx9y | +1 202 555 0162
+8 | Nikole Kidman | okroeger@msn.com | 2016-09-17T14:47:01.000Z | 3bhg1l720u1reugsmbfc | +1 202 555 0146
+9 | Alan Rickman | karasik@verizon.net | 2016-10-03T14:47:09.000Z | 86ezqmymrhof0w81x3n9 | +1 202 555 0182
+10 | Kurt Russell | gator@live.com | 2016-08-18T22:26:00.000Z | 4wwzx2kpn81410q79ieh | +1 202 555 0134
+11 | Harrison Ford | kostas@hotmail.com | 2016-12-05T07:35:14.000Z | u8sxb8byhaajee65n9t2 | +1 202 555 0124
+12 | Russell Crowe | glenz@att.net | 2018-01-04T21:20:27.000Z | ywtkc8tns9le6aioalyf | +1 202 555 0171
+13 | Steve Martin | nelson@outlook.com | 2016-07-29T04:25:00.000Z | w76yphg3kvzg77ilmxfs | +1 202 555 0138
+14 | Michael Caine | dmouse@live.com | 2016-04-24T01:31:46.000Z | 7k6m698ky9de34yc9zrh | +1 202 555 0151
+15 | Angelina Jolie | chance@att.net | 2018-06-22T14:07:50.000Z | f403jj1cpkzoiwicn0kz | +1 202 555 0173
+16 | Mel Gibson | rohitm@yahoo.ca | 2016-01-02T11:42:58.000Z | hojjtsy7rt0v7we42vlr | +1 202 555 0152
+17 | Michael Douglas | timtroyr@hotmail.com | 2016-08-02T12:50:51.000Z | 03ga9r324u8n25ujb5ue | +1 202 555 0106
+18 | John Travolta | wainwrig@msn.com | 2016-11-19T12:30:43.000Z | fzjhl0v82o0amalr8649 | +1 202 555 0176
+19 | Sylvester Stallone | kohlis@aol.com | 2018-10-04T00:16:57.000Z | b26226km8w1qfzqpi9so | +353 20 910 6141
+20 | Tommy Lee Jones | szymansk@live.com | 2018-03-09T11:08:34.000Z | c46s9eodm9k3qiwvju3y | +353 20 912 2322
+21 | Catherine Zeta-Jones | flakeg@hotmail.com | 2016-04-02T12:28:19.000Z | izq356fwuzdhc6u1skan | +353 20 911 3955
+22 | Antonio Banderas | sassen@verizon.net | 2018-03-23T08:15:47.000Z | wftjnqkjfqi7dj7g6oeo | +353 20 917 9717
+23 | Kim Basinger | jaesenj@sbcglobal.net | 2017-09-27T00:28:22.000Z | h60m7wovjopzp9kx4m3m | +353 20 913 3636
+24 | Sam Neill | clkao@live.com | 2017-02-05T22:24:13.000Z | 3rpgiccs25fj7apg246s | +353 20 914 1612
+25 | Hideo Kojima | admin@sql-academy.org | 2017-03-08T14:15:51.000Z | 97shpolky5vg3b2qn2wu | +7 401 452 0052
+26 | ClINT Eastwood | froodian@verizon.net | 2019-02-10T09:43:59.000Z | ogbjpnp7vlzwxu4bj0bs | +7 401 722 0912
+27 | Brad Pitt | kewley@optonline.net | 2017-02-11T05:45:15.000Z | 829j2ygocn8btzae49kv | +7 401 741 3797
+28 | Johnny Depp | cgarcia@yahoo.ca | 2017-05-26T01:19:06.000Z | qpp6hbnae42cdhmxlk4j | +7 401 195 7363
+29 | Pierce Brosnan | treeves@icloud.com | 2019-03-08T01:56:00.000Z | lqiwecclne9rv8woo2go | +7 401 749 3620
+30 | Sean Connery | jschauma@icloud.com | 2016-05-21T00:45:17.000Z | lyh4jkdxkvtvulvqi5db | +7 401 511 6783
+31 | Bruce Willis | kewley@icloud.com | 2016-12-08T20:18:59.000Z | 0ofa2khvnptiackbssv0 | +375 154 771 3462
+32 | Mullah Omar | jgoerzen@me.com | 2019-07-18T06:50:42.000Z | f3ft4fwo7vafvqb0ugk5 | +375 154 802 9505
+33 | Vasanta Roberta | roberta@me.com | 2017-08-11T06:43:43.000Z | f3ftsdfsdffvqb0ugk5 | +11 444 812 1315
+
+</p>
+</details>
+
+<details><summary>Reservations</summary>
+<p>
+
+id | user_id | room_id | start_date | end_date | price | total
+-- | -- | -- | -- | -- | -- | --
+1 | 1 | 1 | 2018-11-13T12:00:00.000Z | 2018-11-15T12:00:00.000Z | 140 | 280
+2 | 2 | 1 | 2018-10-09T12:00:00.000Z | 2018-10-12T12:00:00.000Z | 120 | 360
+3 | 12 | 1 | 2018-12-29T12:00:00.000Z | 2019-01-07T12:00:00.000Z | 180 | 1620
+4 | 13 | 1 | 2019-02-01T12:00:00.000Z | 2019-02-02T12:00:00.000Z | 145 | 145
+5 | 17 | 1 | 2019-02-02T12:00:00.000Z | 2019-02-04T12:00:00.000Z | 149 | 298
+6 | 14 | 2 | 2020-03-21T09:00:00.000Z | 2020-03-23T09:00:00.000Z | 225 | 450
+7 | 19 | 13 | 2020-03-21T10:00:00.000Z | 2020-04-21T10:00:00.000Z | 89 | 2679
+8 | 29 | 16 | 2019-06-14T10:00:00.000Z | 2019-06-24T10:00:00.000Z | 140 | 1400
+9 | 32 | 21 | 2019-05-11T10:00:00.000Z | 2019-05-14T10:00:00.000Z | 270 | 810
+10 | 13 | 21 | 2019-11-04T10:00:00.000Z | 2019-11-06T10:00:00.000Z | 280 | 560
+11 | 9 | 21 | 2020-02-28T10:00:00.000Z | 2020-02-29T10:00:00.000Z | 290 | 290
+12 | 7 | 19 | 2020-05-01T10:00:00.000Z | 2020-05-02T10:00:00.000Z | 99 | 99
+13 | 15 | 8 | 2020-01-19T12:00:00.000Z | 2020-01-21T12:00:00.000Z | 78 | 156
+14 | 13 | 7 | 2019-09-13T10:00:00.000Z | 2019-09-17T10:00:00.000Z | 60 | 240
+15 | 12 | 5 | 2020-05-14T10:00:00.000Z | 2020-05-15T10:00:00.000Z | 80 | 80
+16 | 10 | 5 | 2020-03-26T10:00:00.000Z | 2020-03-27T10:00:00.000Z | 80 | 80
+17 | 11 | 50 | 2019-11-18T11:00:00.000Z | 2019-11-25T11:00:00.000Z | 80 | 560
+18 | 27 | 49 | 2019-09-18T11:00:00.000Z | 2019-09-20T11:00:00.000Z | 110 | 220
+19 | 28 | 49 | 2020-04-01T11:00:00.000Z | 2020-04-02T11:00:00.000Z | 115 | 115
+20 | 1 | 49 | 2020-06-01T10:00:00.000Z | 2020-06-11T10:00:00.000Z | 115 | 1150
+21 | 2 | 48 | 2019-11-07T10:00:00.000Z | 2019-11-10T10:00:00.000Z | 110 | 330
+22 | 12 | 32 | 2020-01-14T13:00:00.000Z | 2020-01-18T13:00:00.000Z | 52 | 208
+23 | 12 | 32 | 2019-09-17T13:00:00.000Z | 2019-09-18T13:00:00.000Z | 52 | 52
+24 | 7 | 19 | 2020-01-08T13:00:00.000Z | 2020-01-11T13:00:00.000Z | 99 | 297
+25 | 18 | 19 | 2019-11-01T10:00:00.000Z | 2019-11-16T10:00:00.000Z | 99 | 1485
+26 | 21 | 17 | 2019-11-03T09:00:00.000Z | 2019-11-05T09:00:00.000Z | 215 | 430
+27 | 31 | 25 | 2020-04-20T09:00:00.000Z | 2020-04-22T09:00:00.000Z | 120 | 240
+28 | 21 | 14 | 2020-02-08T10:00:00.000Z | 2020-02-12T10:00:00.000Z | 85 | 340
+29 | 21 | 39 | 2019-12-08T10:00:00.000Z | 2019-12-09T10:00:00.000Z | 150 | 150
+30 | 3 | 38 | 2020-03-20T10:00:00.000Z | 2020-03-23T10:00:00.000Z | 185 | 555
+
+</p>
+</details>
+
+<details><summary>Rooms</summary>
+<p>
+
+id | home_type | address | has_tv | has_internet | has_kitchen | has_air_con | price | owner_id | latitude | longitude
+-- | -- | -- | -- | -- | -- | -- | -- | -- | -- | --
+1 | Private room | 11218, Friel Place, New York | 1 | 1 | 1 | 0 | 149 | 1 | 40.6475 | -73.9724
+2 | Entire home/apt | 10018, 6th Avenue, New York | 0 | 1 | 1 | 1 | 225 | 1 | 40.7536 | -73.9838
+3 | Private room | 10027, West 128th Street, New York | 1 | 0 | 0 | 1 | 150 | 2 | 40.809 | -73.9419
+4 | Entire home/apt | 11238, Gates Avenue, New York | 1 | 0 | 0 | 1 | 89 | 2 | 40.6851 | -73.9598
+5 | Entire home/apt | 10029, Park Avenue, New York | 0 | 1 | 1 | 1 | 80 | 3 | 40.7985 | -73.944
+6 | Entire home/apt | 10016, East 38th Street, New York | 0 | 1 | 0 | 0 | 200 | 3 | 40.7477 | -73.975
+7 | Private room | 11216, Lexington Avenue, New York | 0 | 0 | 1 | 1 | 60 | 4 | 40.6869 | -73.956
+8 | Private room | 10019, West 53rd Street, New York | 1 | 0 | 0 | 1 | 79 | 14 | 40.7649 | -73.9849
+9 | Private room | 10025, West 107th Street, New York | 1 | 0 | 1 | 0 | 79 | 6 | 40.8018 | -73.9672
+10 | Entire home/apt | 10002, Rutgers Street, New York | 1 | 0 | 1 | 0 | 150 | 7 | 40.7134 | -73.9904
+11 | Entire home/apt | 10025, West 109th Street, New York | 1 | 1 | 0 | 0 | 135 | 8 | 40.8032 | -73.9654
+12 | Private room | 10036, West 47th Street, New York | 0 | 0 | 1 | 1 | 85 | 10 | 40.7608 | -73.9887
+13 | Private room | 11215, 11th Street, New York | 0 | 0 | 0 | 0 | 89 | 11 | 40.6683 | -73.9878
+14 | Private room | 10025, West 106th Street, New York | 0 | 0 | 0 | 1 | 85 | 12 | 40.7983 | -73.9611
+15 | Entire home/apt | 10014, Perry Street, New York | 1 | 0 | 0 | 1 | 120 | 13 | 40.7353 | -74.0052
+16 | Entire home/apt | 11211, South 4th Street, New York | 0 | 0 | 1 | 0 | 140 | 14 | 40.7084 | -73.9535
+17 | Entire home/apt | 11205, Willoughby Avenue, New York | 0 | 0 | 1 | 0 | 215 | 15 | 40.6917 | -73.9718
+18 | Private room | 10011, West 21st Street, New York | 1 | 1 | 0 | 1 | 140 | 16 | 40.7419 | -73.995
+19 | Entire home/apt | 11216, Bergen Street, New York | 1 | 1 | 1 | 1 | 99 | 17 | 40.6759 | -73.9469
+20 | Entire home/apt | 10026-2864, Duke Ellington Circle, New York | 0 | 0 | 0 | 0 | 190 | 18 | 40.7968 | -73.9487
+21 | Entire home/apt | 11249, North 8th Street, New York | 1 | 1 | 1 | 1 | 299 | 19 | 40.7184 | -73.9572
+22 | Private room | 11217, Saint Marks Avenue, New York | 1 | 0 | 0 | 1 | 130 | 20 | 40.6807 | -73.9771
+23 | Private room | 11217, 5th Avenue, New York | 1 | 1 | 1 | 1 | 80 | 21 | 40.6799 | -73.978
+24 | Private room | 11217, 5th Avenue, New York | 1 | 1 | 1 | 0 | 110 | 22 | 40.68 | -73.9787
+25 | Entire home/apt | 11221, Hancock Street, New York | 1 | 0 | 0 | 0 | 120 | 23 | 40.6837 | -73.9403
+26 | Private room | 11218, Terrace Place, New York | 1 | 1 | 0 | 0 | 60 | 24 | 40.656 | -73.9752
+27 | Private room | 10034, Seaman Avenue, New York | 1 | 1 | 0 | 0 | 80 | 25 | 40.8675 | -73.9264
+28 | Entire home/apt | 10019, West 56th Street, New York | 1 | 1 | 1 | 0 | 150 | 26 | 40.7672 | -73.9853
+29 | Private room | 10034, Post Avenue, New York | 1 | 0 | 0 | 0 | 44 | 27 | 40.8648 | -73.9211
+30 | Entire home/apt | 10003, East 10th Street, New York | 0 | 1 | 1 | 0 | 180 | 28 | 40.7292 | -73.9854
+31 | Private room | 10031, West 140th Street, New York | 0 | 0 | 1 | 1 | 50 | 29 | 40.8224 | -73.951
+32 | Private room | 10027, West 126th Street, New York | 0 | 0 | 1 | 1 | 52 | 30 | 40.813 | -73.9547
+33 | Private room | 11222, Lombardy Street, New York | 0 | 1 | 0 | 0 | 55 | 31 | 40.7222 | -73.9376
+34 | Private room | 10031, West 138th Street, New York | 1 | 0 | 1 | 0 | 50 | 32 | 40.8213 | -73.9532
+35 | Private room | 11216, Jefferson Avenue, New York | 1 | 0 | 0 | 0 | 70 | 32 | 40.6831 | -73.9547
+36 | Private room | 11215, 10th Street, New York | 1 | 0 | 0 | 1 | 89 | 32 | 40.6687 | -73.9878
+37 | Private room | 11221, Lexington Avenue, New York | 0 | 1 | 0 | 0 | 35 | 2 | 40.6888 | -73.9431
+38 | Entire home/apt | 11237, Troutman Street, New York | 1 | 0 | 1 | 0 | 85 | 1 | 40.7019 | -73.9275
+39 | Private room | 11226, Marlborough Road, New York | 0 | 1 | 0 | 0 | 150 | 25 | 40.637 | -73.9633
+40 | Shared room | 10002, East Broadway, New York | 1 | 1 | 1 | 1 | 40 | 25 | 40.714 | -73.9892
+41 | Private room | 10009, East 4th Street, New York | 0 | 0 | 0 | 0 | 68 | 25 | 40.7229 | -73.982
+42 | Entire home/apt | 11215, 13th Street, New York | 1 | 1 | 1 | 0 | 120 | 25 | 40.6628 | -73.9797
+43 | Private room | 11205, Park Avenue, New York | 1 | 0 | 1 | 1 | 120 | 12 | 40.6967 | -73.9758
+44 | Private room | 10024, West 87th Street, New York | 0 | 1 | 1 | 0 | 135 | 21 | 40.7901 | -73.9793
+45 | Entire home/apt | 10027, West 130th Street, New York | 0 | 1 | 1 | 0 | 150 | 21 | 40.8117 | -73.9448
+46 | Entire home/apt | 11225, Ocean Avenue, New York | 0 | 0 | 1 | 1 | 150 | 21 | 40.6594 | -73.9624
+47 | Private room | 11101, 21st Street, New York | 1 | 0 | 0 | 1 | 130 | 26 | 40.7477 | -73.9474
+48 | Entire home/apt | 11207, Fulton Street, New York | 1 | 1 | 0 | 0 | 110 | 16 | 40.6811 | -73.9559
+49 | Entire home/apt | 11221, Throop Avenue, New York | 1 | 1 | 0 | 0 | 115 | 15 | 40.6855 | -73.9409
+50 | Private room | 11205, Washington Park, New York | 1 | 0 | 1 | 1 | 80 | 15 | 40.6914 | -73.9738
+
+</p>
+</details>
+
+<details><summary>Reviews</summary>
+<p>
+
+id | reservation_id | rating
+-- | -- | --
+1 | 1 | 4
+2 | 3 | 5
+3 | 4 | 5
+4 | 5 | 5
+5 | 8 | 4
+6 | 9 | 3
+7 | 10 | 2
+8 | 12 | 2
+9 | 13 | 5
+10 | 14 | 4
+11 | 15 | 3
+12 | 16 | 2
+13 | 17 | 5
+14 | 18 | 4
+15 | 19 | 4
+16 | 20 | 4
+17 | 21 | 5
+18 | 25 | 5
+19 | 26 | 4
+20 | 28 | 1
+21 | 29 | 2
+22 | 30 | 3
 
 </p>
 </details>
 
 ## Задача №58
 ### Дано
-* 
+* Добавить отзыв с рейтингом 5 на жилье, находящиеся по адресу "11218, Friel Place, New York", от имени "George Clooney"
+* В качестве первичного ключа (id) укажите количество записей в таблице + 1.
+* Резервация комнаты, на которую вам нужно оставить отзыв, уже была сделана, нужно лишь ее найти.
 ### Решение задачи №58
 ```sql
 
