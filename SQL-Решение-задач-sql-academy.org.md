@@ -131,10 +131,10 @@ id | name
 </details>
 
 ## Задача №1
-### Дано
+**Дано**
 * Вывести имена всех людей, которые есть в базе данных авиакомпаний
 * Поля в результирующей таблице: **name**
-### Решение задачи №1
+**Решение задачи №1**
 ```sql
 select name from passenger;
 ```
@@ -181,10 +181,10 @@ select name from passenger;
 </details>
 
 ## Задача №2
-### Дано
+**Дано**
 * Вывести названия всеx авиакомпаний
 * Поля в результирующей таблице: **name**
-### Решение задачи №2
+**Решение задачи №2**
 ```sql
 select name from company;
 ```
@@ -204,10 +204,10 @@ British_AW
 </details>
 
 ## Задача №3
-### Дано
+**Дано**
 * Вывести все рейсы, совершенные из Москвы
 * Поля в результирующей таблице:*
-### Решение задачи №3
+**Решение задачи №3**
 ```sql
 select * from Trip
     where town_from = 'Moscow';
@@ -227,10 +227,10 @@ id | company | plane | town_from | town_to | time_out | time_in
 </details>
 
 ## Задача №4
-### Дано
+**Дано**
 * Вывести имена людей, которые заканчиваются на "man"
 * Поля в результирующей таблице: **name**
-### Решение задачи №4
+**Решение задачи №4**
 ```SQL
 select name from Passenger
     where name like '%man';
@@ -248,10 +248,10 @@ Gary Oldman
 </details>
 
 ## Задача №5
-### Дано
+**Дано**
 * Вывести количество рейсов, совершенных на TU-134
 * Поля в результирующей таблице: **count**
-### Решение задачи №5
+**Решение задачи №5**
 ```sql
 select count(plane) as count from Trip
     where plane = 'TU-134';
@@ -267,10 +267,10 @@ select count(plane) as count from Trip
 </details>
 
 ## Задача №6
-### Дано
+**Дано**
 * Какие компании совершали перелеты на Boeing
 * Поля в результирующей таблице: **name**
-### Решение задачи №6
+**Решение задачи №6**
 ```sql
 select distinct name from Company
     join Trip on Trip.company = Company.id 
@@ -288,11 +288,11 @@ British_AW
 </details>
 
 ## Задача №7
-### Дано
+**Дано**
 * Вывести все названия самолётов, на которых можно улететь в Москву (Moscow)
 * Поля в результирующей таблице: **plane**
 
-### Решение задачи №7
+**Решение задачи №7**
 ```sql
 select distinct plane from Trip 
     where town_to = 'Moscow';
@@ -310,10 +310,10 @@ TU-154
 </details>
 
 ## Задача №8
-### Дано
+**Дано**
 * В какие города можно улететь из Парижа (Paris) и сколько времени это займёт?
 * Поля в результирующей таблице: **town_to**, **flight_time**
-### Решение задачи №8
+**Решение задачи №8**
 ```sql
 select town_to, TIMEDIFF(time_in,time_out) as flight_time from Trip
     where town_from = 'Paris';
@@ -330,10 +330,10 @@ London | 01:00:00
 </details>
 
 ## Задача №9
-### Дано
+**Дано**
 * Какие компании организуют перелеты с Владивостока (Vladivostok)?
 * Поля в результирующей таблице: **name**
-### Решение задачи №9
+**Решение задачи №9**
 ```sql
 select distinct name from Company 
     join Trip on Trip.company = Company.id
@@ -341,9 +341,6 @@ select distinct name from Company
 ```
 <details><summary>Результат выполнения №9</summary>
 <p>
-<html>
-<body>
-<!--StartFragment-->
 
 |name|
 |--|
@@ -353,9 +350,9 @@ Dale_avia
 </details>
 
 ## Задача №10
-### Дано
+**Дано**
 * 
-### Решение задачи №10
+**Решение задачи №10**
 ```sql
 select * from Trip 
     where time_out between '1900-01-01 10:00:00'  and '1900-01-01 14:00:00';
@@ -373,10 +370,10 @@ id | company | plane | town_from | town_to | time_out | time_in
 </details>
 
 ## Задача №11
-### Дано
+**Дано**
 * Вывести пассажиров с самым длинным именем
 * Поля в результирующей таблице: **name**
-### Решение задачи №11
+**Решение задачи №11**
 ```sql
 select name from Passenger
     order by LENGTH(name) desc
@@ -393,10 +390,10 @@ Catherine Zeta-Jones
 </details>
 
 ## Задача №12
-### Дано
+**Дано**
 * Вывести id и количество пассажиров для всех прошедших полётов
 * Поля в результирующей таблице: **trip**,**count**
-### Решение задачи №12
+**Решение задачи №12**
 ```sql
 select Trip.id as trip, count(Passenger.id) as count from Trip
     join Pass_in_trip on Pass_in_trip.trip = Trip.id 
@@ -427,10 +424,10 @@ trip | count
 </details>
 
 ## Задача №13
-### Дано
+**Дано**
 * Вывести имена людей, у которых есть полный тёзка среди пассажиров
 * Поля в результирующей таблице: **name**
-### Решение задачи №13
+**Решение задачи №13**
 ```sql
 select name from Passenger
     group by name 
@@ -447,10 +444,10 @@ Bruce Willis
 </details>
 
 ## Задача №14
-### Дано
+**Дано**
 * В какие города летал Bruce Willis
 * Поля в результирующей таблице: **town_to**
-### Решение задачи №14
+**Решение задачи №14**
 ```sql
 select town_to from Trip
     join Pass_in_trip on Pass_in_trip.trip = Trip.id
@@ -470,10 +467,10 @@ Moscow
 </details>
 
 ## Задача №15
-### Дано
+**Дано**
 * Выведите дату и время прилёта пассажира Стив Мартин (Steve Martin) в Лондон (London)
 * Поля в результирующей таблице: **time_in**
-### Решение задачи №15
+**Решение задачи №15**
 ```sql
 select time_in from Trip 
     join Pass_in_trip on Trip.id = Pass_in_trip.trip 
@@ -491,10 +488,10 @@ select time_in from Trip
 </details>
 
 ## Задача №16
-### Дано
+**Дано**
 * Вывести отсортированный по количеству перелетов (по убыванию) и имени (по возрастанию) список пассажиров, совершивших хотя бы 1 полет.
 * Поля в результирующей таблице: **name**, **count**
-### Решение задачи №16
+**Решение задачи №16**
 ```sql
 select Passenger.name, count(*) as count from Pass_in_trip
     join Passenger on Passenger.id = Pass_in_trip.passenger
@@ -616,10 +613,10 @@ good_type_id | good_type_name
 </details>
 
 ## Задача №17
-### Дано
+**Дано**
 * Определить, сколько потратил в 2005 году каждый из членов семьи
 * Поля в результирующей таблице: **member_name**, **status**, **costs**
-### Решение задачи №17
+**Решение задачи №17**
 ```sql
 select FamilyMembers.member_name, FamilyMembers.status, SUM(amount*unit_price) as costs from FamilyMembers
     join Payments on Payments.family_member = FamilyMembers.member_id 
@@ -641,16 +638,16 @@ Annie Quincey | daughter | 1060
 </details>
 
 ## Задача №18
-### Дано
+**Дано**
 * Узнать, кто старше всех в семьe
 * Поля в результирующей таблице: **member_name**
-### Решение задачи №18
+**Решение задачи №18**
 ```sql
 select member_name from FamilyMembers
     order by birthday asc
     limit 1;
 ```
-### Альтернативное решение задачи №18 (с вложенным запросом)
+**Альтернативное решение задачи №18 (с вложенным запросом)**
 ```sql
 select member_name from FamilyMembers
     where birthday = (select MIN(birthday) from FamilyMembers);
@@ -666,10 +663,10 @@ Headley Quincey
 </details>
 
 ## Задача №19
-### Дано
+**Дано**
 * Определить, кто из членов семьи покупал картошку (potato)
 * Поля в результирующей таблице: **status**
-### Решение задачи №19
+**Решение задачи №19**
 ```sql
 select distinct status from FamilyMembers
     join Payments on FamilyMembers.member_id = Payments.family_member 
@@ -688,10 +685,10 @@ mother
 </details>
 
 ## Задача №20
-### Дано
+**Дано**
 * Сколько и кто из семьи потратил на развлечения (entertainment). Вывести статус в семье, имя, сумму
 * Поля в результирующей таблице: **status**, **member_name**, **costs**
-### Решение задачи №20
+**Решение задачи №20**
 ```sql
 select FamilyMembers.status, FamilyMembers.member_name, SUM(Payments.amount*Payments.unit_price) as costs from FamilyMembers
     join Payments on FamilyMembers.member_id = Payments.family_member
@@ -709,10 +706,10 @@ select FamilyMembers.status, FamilyMembers.member_name, SUM(Payments.amount*Paym
 </details>
 
 ## Задача №21
-### Дано
+**Дано**
 * Определить товары, которые покупали более 1 раза
 * Поля в результирующей таблице: **good_name**
-### Решение задачи №21
+**Решение задачи №21**
 ```sql
 select good_name from Goods 
     join Payments on Goods.good_id  = Payments.good
@@ -734,10 +731,10 @@ select good_name from Goods
 </details>
 
 ## Задача №22
-### Дано
+**Дано**
 * Найти имена всех матерей (mother)
 * Поля в результирующей таблице: **member_name**
-### Решение задачи №22
+**Решение задачи №22**
 ```sql
 select member_name from FamilyMembers
     where status = 'mother';
@@ -754,10 +751,10 @@ Constance Forrest
 </details>
 
 ## Задача №23
-### Дано
+**Дано**
 * Найдите самый дорогой деликатес (delicacies) и выведите его стоимость
 * Поля в результирующей таблице: **good_name**, **unit_price**
-### Решение задачи №23
+**Решение задачи №23**
 ```sql
 select Goods.good_name, Payments.unit_price from Goods
     join Payments on Goods.good_id = Payments.good 
@@ -781,10 +778,10 @@ red caviar | 350
 </details>
 
 ## Задача №24
-### Дано
+**Дано**
 * Определить кто и сколько потратил в июне 2005
 * Поля в результирующей таблице: **member_name**, **costs**
-### Решение задачи №24
+**Решение задачи №24**
 ```sql
 select FamilyMembers.member_name, SUM(Payments.amount*Payments.unit_price) as costs from FamilyMembers
     join Payments on FamilyMembers.member_id = Payments.family_member 
@@ -804,10 +801,10 @@ Andie Quincey | 1200
 </details>
 
 ## Задача №25
-### Дано
+**Дано**
 * Определить, какие товары не покупались в 2005 году
 * Поля в результирующей таблице: **good_name**
-### Решение задачи №25
+**Решение задачи №25**
 ```sql
 select distinct good_name from Goods 
     where good_id not in 
@@ -830,10 +827,10 @@ vacuum cleaner
 </details>
 
 ## Задача №26
-### Дано
+**Дано**
 * Определить группы товаров, которые не приобретались в 2005 году
 * Поля в результирующей таблице: **good_type_name**
-### Решение задачи №26
+**Решение задачи №26**
 ```sql
 select good_type_name from GoodTypes
     where good_type_id not in 
@@ -854,10 +851,10 @@ equipment
 </details>
 
 ## Задача №27
-### Дано
+**Дано**
 * Узнать, сколько потрачено на каждую из групп товаров в 2005 году. Вывести название группы и сумму
 * Поля в результирующей таблице: **good_type_name**, **costs**
-### Решение задачи №27
+**Решение задачи №27**
 ```sql
 select GoodTypes.good_type_name, sum(Payments.amount*Payments.unit_price) as costs from GoodTypes
     join Goods on Goods.type = GoodTypes.good_type_id 
@@ -883,10 +880,10 @@ treatment | 300
 
 ## Задача №28
 Тут снова используется описанная [https://github.com/IgoBlo/complete-analytics-cheat-sheet/wiki/SQL-%D0%A0%D0%B5%D1%88%D0%B5%D0%BD%D0%B8%D0%B5-%D0%B7%D0%B0%D0%B4%D0%B0%D1%87/_edit#%D1%81%D1%85%D0%B5%D0%BC%D0%B0-%D0%B8-%D1%82%D0%B0%D0%B1%D0%BB%D0%B8%D1%86%D1%8B-%D0%B1%D0%B4](в начале статьи база авиакомпании)
-### Дано
+**Дано**
 * Сколько рейсов совершили авиакомпании с Ростова (Rostov) в Москву (Moscow) ?
 * Поля в результирующей таблице: **count**
-### Решение задачи №28
+**Решение задачи №28**
 ```sql
 select count(*) as count from Trip
     where town_from = 'Rostov' and town_to = 'Moscow';
@@ -902,10 +899,10 @@ select count(*) as count from Trip
 </details>
 
 ## Задача №29
-### Дано
+**Дано**
 * Выведите _уникальные_ имена пассажиров улетевших в Москву (Moscow) на самолете TU-134
 * Поля в результирующей таблице: **name**
-### Решение задачи №29
+**Решение задачи №29**
 ```sql
 select distinct name from Passenger
     join Pass_in_trip on Pass_in_trip.passenger = Passenger.id
@@ -927,10 +924,10 @@ Kurt Russell
 </details>
 
 ## Задача №30
-### Дано
+**Дано**
 * Выведите нагруженность (число пассажиров) каждого рейса (trip). Результат вывести в отсортированном виде по убыванию нагруженности.
 * Поля в результирующей таблице: **trip**, **count**
-### Решение задачи №30
+**Решение задачи №30**
 ```sql
 select trip, count(passenger) as count from Pass_in_trip
     group by trip
@@ -961,10 +958,10 @@ trip | count
 
 ## Задача №31
 Снова используется [база с семейными покупками ](https://github.com/IgoBlo/complete-analytics-cheat-sheet/wiki/SQL-%D0%A0%D0%B5%D1%88%D0%B5%D0%BD%D0%B8%D0%B5-%D0%B7%D0%B0%D0%B4%D0%B0%D1%87/_edit#%D1%81%D1%85%D0%B5%D0%BC%D0%B0-%D0%B8-%D1%82%D0%B0%D0%B1%D0%BB%D0%B8%D1%86%D0%B0-%D0%B1%D0%B4)
-### Дано
+**Дано**
 * Вывести всех членов семьи с фамилией Quincey.
 * Поля в результирующей таблице: *
-### Решение задачи №31
+**Решение задачи №31**
 ```sql
 select * from FamilyMembers
     where member_name like '%Quincey%';
@@ -984,10 +981,10 @@ member_id | status | member_name | birthday
 </details>
 
 ## Задача №32
-### Дано
+**Дано**
 * Вывести средний возраст людей (в годах), хранящихся в базе данных. Результат округлите до целого в меньшую сторону.
 * Поля в результирующей таблице: **age**
-### Решение задачи №32
+**Решение задачи №32**
 ```sql
 select floor(avg(floor(datediff(now(), birthday)/365.25))) as age from FamilyMembers;
 ```
@@ -1002,10 +999,10 @@ select floor(avg(floor(datediff(now(), birthday)/365.25))) as age from FamilyMem
 </details>
 
 ## Задача №33
-### Дано
+**Дано**
 * Найдите среднюю стоимость икры. В базе данных хранятся данные о покупках красной (red caviar) и черной икры (black caviar).
 * Поля в результирующей таблице: **cost**
-### Решение задачи №33
+**Решение задачи №33**
 ```sql
 select avg(unit_price) as cost from Payments
     join Goods on Goods.good_id = Payments.good
@@ -1334,10 +1331,10 @@ id | first_name | middle_name | last_name | birthday | address
 </details>
 
 ## Задача №34
-### Дано
+**Дано**
 * Сколько всего 10-ых классов
 * Поля в результирующей таблице: **count**
-### Решение задачи №34
+**Решение задачи №34**
 ```sql
 select count(*) as count from Class 
     where name like '%10%';
@@ -1354,10 +1351,10 @@ select count(*) as count from Class
 </details>
 
 ## Задача №35
-### Дано
+**Дано**
 * Сколько различных кабинетов школы использовались 2.09.2019 в образовательных целях ?
 * Поля в результирующей таблице: **count**
-### Решение задачи №35
+**Решение задачи №35**
 ```sql
 select count(*) as count from Class 
     join Schedule on Schedule.class = Class.id 
@@ -1374,10 +1371,10 @@ select count(*) as count from Class
 </details>
 
 ## Задача №36
-### Дано
+**Дано**
 * Выведите информацию об обучающихся живущих на улице Пушкина (ul. Pushkina)?
 * Поля в результирующей таблице: *
-### Решение задачи №36
+**Решение задачи №36**
 ```sql
 select * from Student
     where address like '%ul. Pushkina%';
@@ -1407,10 +1404,10 @@ id | first_name | middle_name | last_name | birthday | address
 </details>
 
 ## Задача №37
-### Дано
+**Дано**
 * Сколько лет самому молодому обучающемуся ?
 * Поля в результирующей таблице: **year**
-### Решение задачи №37
+**Решение задачи №37**
 ```sql
 select floor(datediff(now(), birthday)/365.25) as year from Student 
     order by year asc 
@@ -1427,10 +1424,10 @@ select floor(datediff(now(), birthday)/365.25) as year from Student
 </details>
 
 ## Задача №38
-### Дано
+**Дано**
 * Сколько Анн (Anna) учится в школе ?
 * Поля в результирующей таблице: **count**
-### Решение задачи №38
+**Решение задачи №38**
 ```sql
 select count(*) as count from Student
     where first_name like 'Anna';
@@ -1446,10 +1443,10 @@ select count(*) as count from Student
 </details>
 
 ## Задача №39
-### Дано
+**Дано**
 * Сколько обучающихся в 10 B классе ?
 * Поля в результирующей таблице: **count**
-### Решение задачи №39
+**Решение задачи №39**
 ```sql
 select count(*) as count from Student_in_class
     join Class on Class.id = Student_in_class.class
@@ -1466,10 +1463,10 @@ select count(*) as count from Student_in_class
 </details>
 
 ## Задача №40
-### Дано
+**Дано**
 * Выведите название предметов, которые преподает Ромашкин П.П. (Romashkin P.P.) ?
 * Поля в результирующей таблице: **subjects**
-### Решение задачи №40
+**Решение задачи №40**
 ```sql
 select Subject.name as subjects from Subject
     join Schedule on Schedule.subject = Subject.id
@@ -1488,10 +1485,10 @@ Robotics
 </details>
 
 ## Задача №41
-### Дано
+**Дано**
 * Во сколько начинается 4-ый учебный предмет по расписанию ?
 * Поля в результирующей таблице: **start_pair**
-### Решение задачи №41
+**Решение задачи №41**
 ```sql
 select distinct start_pair from Timepair
     join Schedule on Timepair.id = Schedule.number_pair 
@@ -1508,10 +1505,10 @@ select distinct start_pair from Timepair
 </details>
 
 ## Задача №42
-### Дано
+**Дано**
 * Сколько времени обучающийся будет находиться в школе, учась со 2-го по 4-ый уч. предмет ?
 * Поля в результирующей таблице: **time**
-### Решение задачи №42
+**Решение задачи №42**
 ```sql
 select time
     (
@@ -1537,10 +1534,10 @@ select time
 </details>
 
 ## Задача №43
-### Дано
+**Дано**
 * Выведите фамилии преподавателей, которые ведут физическую культуру (Physical Culture). Отcортируйте преподавателей по фамилии.
 * Поля в результирующей таблице: **last_name**
-### Решение задачи №43
+**Решение задачи №43**
 ```sql
 select last_name from Teacher 
     join Schedule on Schedule.teacher = Teacher.id 
@@ -1560,10 +1557,10 @@ Vaulina
 </details>
 
 ## Задача №44
-### Дано
+**Дано**
 * Найдите максимальный возраст (колич. лет) среди обучающихся 10 классов ?
 * Поля в результирующей таблице: **max_year**
-### Решение задачи №44
+**Решение задачи №44**
 ```sql
 select max(round(datediff(now(), Student.birthday)/365.25)) as max_year from Student 
     join Student_in_class on Student.id = Student_in_class.student 
@@ -1581,10 +1578,10 @@ select max(round(datediff(now(), Student.birthday)/365.25)) as max_year from Stu
 </details>
 
 ## Задача №45
-### Дано
+**Дано**
 * Какой(ие) кабинет(ы) пользуются самым большим спросом?
 * Поля в результирующей таблице: **classroom**
-### Решение задачи №45
+**Решение задачи №45**
 ```sql
 select classroom from Schedule
     group by classroom
@@ -1608,10 +1605,10 @@ select classroom from Schedule
 </details>
 
 ## Задача №46
-### Дано
+**Дано**
 * В каких классах введет занятия преподаватель "Krauze" ?
 * Поля в результирующей таблице: **name**
-### Решение задачи №46
+**Решение задачи №46**
 ```sql
 select distinct Class.name from Class 
     join Schedule on Class.id = Schedule.class 
@@ -1630,7 +1627,7 @@ select distinct Class.name from Class
 </details>
 
 ## Задача №47
-### Дано
+**Дано**
 * Сколько занятий провел Krauze 30 августа 2019 г.?
 * Поля в результирующей таблице: **count**
 ### Решение задачи №47
@@ -1650,10 +1647,10 @@ select count(*) as count from Schedule
 </details>
 
 ## Задача №48
-### Дано
+**Дано**
 * Выведите заполненность классов в порядке убывания
 * Поля в результирующей таблице: **name**, **count**
-### Решение задачи №48
+**Решение задачи №48**
 ```sql
 select distinct Class.name, count(student) as count from Student_in_class
     join Class on Student_in_class.class = Class.id
@@ -1679,10 +1676,10 @@ name | count
 </details>
 
 ## Задача №49
-### Дано
+**Дано**
 * Какой процент обучающихся учится в 10 A классе ?
 * Поля в результирующей таблице: **percent**
-### Решение задачи №49
+**Решение задачи №49**
 ```sql
 select distinct
     (
@@ -1706,10 +1703,10 @@ select distinct
 </details>
 
 ## Задача №50
-### Дано
+**Дано**
 * Какой процент обучающихся родился в 2000 году? Результат округлить до целого в меньшую сторону.
 * Поля в результирующей таблице: **percent**
-### Решение задачи №50
+**Решение задачи №50**
 ```sql
 select distinct 
     (
@@ -1737,10 +1734,10 @@ select distinct
 
 ## Задача №51
 Снова используется база [с покупками членов семей](https://github.com/IgoBlo/complete-analytics-cheat-sheet/wiki/SQL-%D0%A0%D0%B5%D1%88%D0%B5%D0%BD%D0%B8%D0%B5-%D0%B7%D0%B0%D0%B4%D0%B0%D1%87/_edit#%D1%81%D1%85%D0%B5%D0%BC%D0%B0-%D0%B8-%D1%82%D0%B0%D0%B1%D0%BB%D0%B8%D1%86%D0%B0-%D0%B1%D0%B4)
-### Дано
+**Дано**
 * Добавьте товар с именем "Cheese" и типом "food" в список товаров (Goods).
 * В качестве первичного ключа (good_id) укажите количество записей в таблице + 1.
-### Решение задачи №51
+**Решение задачи №51**
 ```sql
 insert into Goods
 values ((select count(*)+1 from Goods as a) ,'Cheese' ,(select good_type_id from GoodTypes where good_type_name='food'));
@@ -1772,10 +1769,10 @@ good_id | good_name | type
 </details>
 
 ## Задача №52
-### Дано
+**Дано**
 * Добавьте в список типов товаров (GoodTypes) новый тип "auto".
 * В качестве первичного ключа (good_type_id) укажите количество записей в таблице + 1.
-### Решение задачи №52
+**Решение задачи №52**
 ```sql
 insert into GoodTypes
 values ((select count(*) from GoodTypes as a)+1, 'auto');
@@ -1799,9 +1796,9 @@ good_type_id | good_type_name
 </details>
 
 ## Задача №53
-### Дано
+**Дано**
 * Измените имя "Andie Quincey" на новое "Andie Anthony".
-### Решение задачи №53
+**Решение задачи №53**
 ```sql
 update FamilyMembers
 set member_name = 'Andie Anthony'
@@ -1824,9 +1821,9 @@ member_id | status | member_name | birthday
 </details>
 
 ## Задача №54
-### Дано
+**Дано**
 * Удалить всех членов семьи с фамилией "Quincey".
-### Решение задачи №54
+**Решение задачи №54**
 ```sql
 delete from FamilyMembers
 where member_name like '%Quincey';
@@ -1843,9 +1840,9 @@ member_id | status | member_name | birthday
 </details>
 
 ## Задача №55
-### Дано
+**Дано**
 * Удалить компании, совершившие наименьшее количество рейсов.
-### Решение задачи №55
+**Решение задачи №55**
 ```sql
 delete from Company
 where id in
@@ -1870,9 +1867,9 @@ id | name
 </details>
 
 ## Задача №56
-### Дано
+**Дано**
 * Удалить все перелеты, совершенные из Москвы (Moscow).
-### Решение задачи №56
+**Решение задачи №56**
 ```sql
 delete from Trip 
 where town_from = 'Moscow';
@@ -1906,9 +1903,9 @@ id | company | plane | town_from | town_to | time_out | time_in
 
 ## Задача №57
 Снова работаем с [базой расписания занятий учеников](https://github.com/IgoBlo/complete-analytics-cheat-sheet/wiki/SQL-%D0%A0%D0%B5%D1%88%D0%B5%D0%BD%D0%B8%D0%B5-%D0%B7%D0%B0%D0%B4%D0%B0%D1%87/_edit#%D1%81%D1%85%D0%B5%D0%BC%D0%B0-%D0%B8-%D1%82%D0%B0%D0%B1%D0%BB%D0%B8%D1%86%D1%8B-%D0%B1%D0%B4-2)
-### Дано
+**Дано**
 * Перенести расписание всех занятий на 30 мин. вперед.
-### Решение задачи №57
+**Решение задачи №57**
 ```sql
 update Timepair
 set start_pair = adddate(start_pair, interval 30 minute),
@@ -2107,131 +2104,334 @@ id | reservation_id | rating
 </details>
 
 ## Задача №58
-### Дано
+**Дано**
 * Добавить отзыв с рейтингом 5 на жилье, находящиеся по адресу "11218, Friel Place, New York", от имени "George Clooney"
 * В качестве первичного ключа (id) укажите количество записей в таблице + 1.
 * Резервация комнаты, на которую вам нужно оставить отзыв, уже была сделана, нужно лишь ее найти.
-### Решение задачи №58
+**Решение задачи №58**
 ```sql
-
+insert into Reviews
+values ((select count(*) as count from Reviews as a) + 1,(select b.id from Reservations as b
+join Users as u on u.id = b.user_id 
+where u.name = 'George Clooney' and room_id = 1),5);
 ```
 <details><summary>Результат выполнения №58</summary>
 <p>
 
-
+id | reservation_id | rating
+-- | -- | --
+1 | 1 | 4
+2 | 3 | 5
+3 | 4 | 5
+4 | 5 | 5
+5 | 8 | 4
+6 | 9 | 3
+7 | 10 | 2
+8 | 12 | 2
+9 | 13 | 5
+10 | 14 | 4
+11 | 15 | 3
+12 | 16 | 2
+13 | 17 | 5
+14 | 18 | 4
+15 | 19 | 4
+16 | 20 | 4
+17 | 21 | 5
+18 | 25 | 5
+19 | 26 | 4
+20 | 28 | 1
+21 | 29 | 2
+22 | 30 | 3
+23 | 2 | 5
 
 </p>
 </details>
 
 ## Задача №59
-### Дано
-* 
-### Решение задачи №59
+**Дано**
+* Вывести пользователей, указавших Белорусский номер телефона ? Телефонный код Белоруссии +375.
+* Поля в результирующей таблице: *
+**Решение задачи №59**
 ```sql
-
+select * from Users
+where phone_number like '+375%';
 ```
 <details><summary>Результат выполнения №59</summary>
 <p>
 
-
+id | name | email | email_verified_at | password | phone_number
+-- | -- | -- | -- | -- | --
+31 | Bruce Willis | kewley@icloud.com | 2016-12-08T20:18:59.000Z | 0ofa2khvnptiackbssv0 | +375 154 771 3462
+32 | Mullah Omar | jgoerzen@me.com | 2019-07-18T06:50:42.000Z | f3ft4fwo7vafvqb0ugk5 | +375 154 802 9505
 
 </p>
 </details>
 
 ## Задача №60
-### Дано
-* 
-### Решение задачи №60
+Снова используется [база с расписанием занятий учеников](https://github.com/IgoBlo/complete-analytics-cheat-sheet/wiki/SQL-%D0%A0%D0%B5%D1%88%D0%B5%D0%BD%D0%B8%D0%B5-%D0%B7%D0%B0%D0%B4%D0%B0%D1%87-sql-academy.org/_edit#%D1%81%D1%85%D0%B5%D0%BC%D0%B0-%D0%B8-%D1%82%D0%B0%D0%B1%D0%BB%D0%B8%D1%86%D1%8B-%D0%B1%D0%B4-2) 
+**Дано**
+* Выведите идентификаторы преподавателей, которые хотя бы один раз за всё время преподавали в каждом из одиннадцатых классов.
+* Поля в результирующей таблице: **teacher**
+**Решение задачи №60**
 ```sql
-
+select s.teacher from Schedule as s
+    join Class as c on s.class = c.id
+    where c.name like '11%'
+    group by s.teacher 
+    having count(distinct c.name) >1;
 ```
 <details><summary>Результат выполнения №60</summary>
 <p>
 
-
+|teacher|
+|--|
+2
+3
+6
+8
+10
+11
+13
 
 </p>
 </details>
 
 ## Задача №61
-### Дано
-* 
-### Решение задачи №61
+**Дано**
+* Выведите список комнат, которые были зарезервированы в течение 12 недели 2020 года.
+* Поля в результирующей таблице: Rooms.*
+**Решение задачи №61**
 ```sql
-
+select distinct Rooms.* from Rooms
+	join Reservations as re on re.room_id = Rooms.id
+	where week(re.start_date, 1) = 12 and year(re.start_date) = 2020;
 ```
 <details><summary>Результат выполнения №61</summary>
 <p>
 
-
+id | home_type | address | has_tv | has_internet | has_kitchen | has_air_con | price | owner_id | latitude | longitude
+-- | -- | -- | -- | -- | -- | -- | -- | -- | -- | --
+2 | Entire home/apt | 10018, 6th Avenue, New York | 0 | 1 | 1 | 1 | 225 | 1 | 40.7536 | -73.9838
+13 | Private room | 11215, 11th Street, New York | 0 | 0 | 0 | 0 | 89 | 11 | 40.6683 | -73.9878
+38 | Entire home/apt | 11237, Troutman Street, New York | 1 | 0 | 1
 
 </p>
 </details>
 
 ## Задача №62
-### Дано
-* 
-### Решение задачи №62
+**Дано**
+* Вывести в порядке убывания популярности доменные имена 2-го уровня, используемые пользователями для электронной почты. Полученный результат необходимо дополнительно отсортировать по возрастанию названий доменных имён.
+* Поля в результирующей таблице: **domain**, **count**
+* Для эл. почты index@gmail.com доменным именем 2-го уровня будет gmail.com.
+**Решение задачи №62**
 ```sql
-
+select substring_index(email, '@', -1) as domain, count(*) as count from Users
+group by domain
+order by count desc, domain;
 ```
 <details><summary>Результат выполнения №62</summary>
 <p>
 
-
+domain | count
+-- | --
+hotmail.com | 6
+live.com | 4
+verizon.net | 4
+icloud.com | 3
+me.com | 3
+att.net | 2
+msn.com | 2
+outlook.com | 2
+yahoo.ca | 2
+aol.com | 1
+comcast.net | 1
+optonline.net | 1
+sbcglobal.net | 1
+sql-academy.org | 1
 
 </p>
 </details>
 
 ## Задача №63
-### Дано
-* 
-### Решение задачи №63
+Снова работаем с базой расписания учеников
+**Дано**
+* Выведите отсортированный список (по возрастанию) имен студентов в виде Фамилия.И.О.
+* Поля в результирующей таблице: **name**
+**Решение задачи №63**
 ```sql
-
+select concat(last_name,'.',left(first_name,1),'.',left(middle_name,1),'.') as name from Student
+order by name;
 ```
 <details><summary>Результат выполнения №63</summary>
 <p>
 
-
+|name|
+|--|
+Alekseev.I.S.
+Avdeeva.Y.D.
+Baranov.G.V.
+Belozyorova.A.A.
+Belyakov.E.P.
+Biryukov.S.V.
+Bogdanov.M.G.
+Bolshakova.V.A.
+Borisova.L.M.
+Cvetkov.V.S.
+Davydova.N.N.
+Drozdov.F.R.
+Efremov.I.A.
+Eliseev.V.E.
+Evseeva.A.F.
+Evseeva.V.L.
+Fadeeva.M.V.
+Filippov.I.E.
+Fokina.Z.I.
+Ignatov.L.N.
+Kabanova.M.V.
+Kalashnikova.A.A.
+Kapustin.G.G.
+Kolobov.G.K.
+Krasilnikov.V.G.
+Kryukov.L.R.
+Kulagina.A.D.
+Lapina.R.S.
+Lapina.V.Y.
+Lazarev.S.L.
+Lazareva.A.D.
+Lukina.A.A.
+Makarov.D.M.
+Makarova.V.Y.
+Markov.Y.D.
+Mel.D.N.
+Morozova.S.I.
+Muravyov.S.V.
+Myasnikova.K.F.
+Myasnikova.N.I.
+Nekrasov.I.V.
+Nesterov.G.T.
+Nikitin.A.V.
+Noskov.G.D.
+Novikova.V.O.
+Odincova.N.I.
+Orekhova.G.Y.
+Osipov.D.I.
+Osipova.A.O.
+Ovchinnikov.G.D.
+Panfilov.V.E.
+Rozhkov.Y.L.
+Rusakov.T.F.
+Samojlova.E.F.
+Savina.L.T.
+Sazonova.V.A.
+Seliverstova.S.Y.
+Sergeev.A.B.
+Sergeeva.V.Y.
+SHarapova.A.I.
+SHarova.V.Y.
+SHCHerbakova.L.S.
+SHilov.R.N.
+SHilova.E.B.
+SHubin.K.V.
+Sidorova.P.K.
+Silina.A.T.
+Simonov.B.I.
+Smirnova.K.G.
+Sokolov.N.F.
+Strelkov.G.A.
+Subbotin.T.I.
+Tarasov.S.V.
+Trofimov.D.L.
+Trofimov.S.S.
+Ustinov.V.G.
+Ustinova.E.A.
+Vishnyakova.Y.R.
+Voroncova.A.A.
+Voronov.S.A.
+YAkushev.M.L.
+Zaharova.L.V.
+Zaharova.N.I.
+ZHdanov.A.V.
 
 </p>
 </details>
 
 ## Задача №64
-### Дано
-* 
-### Решение задачи №64
+**Дано**
+* Вывести количество бронирований по каждому месяцу каждого года, в которых было хотя бы 1 бронирование. Результат отсортируйте в порядке возрастания даты бронирования.
+* Поля в результирующей таблице: **year**, **month**, **amount**
+* Используйте конструкцию "as year", "as month" и "as amount" для вывода года и месяца бронирования, количества таких бронирований соответственно.
+**Решение задачи №64**
 ```sql
-
+select year(start_date) as year, month(start_date) as month, count(*) as amount from Reservations
+	group by year, month 
+	having amount > 0
+	order by year, month;
 ```
 <details><summary>Результат выполнения №64</summary>
 <p>
 
-
+year | month | amount
+-- | -- | --
+2018 | 10 | 1
+2018 | 11 | 1
+2018 | 12 | 1
+2019 | 2 | 2
+2019 | 5 | 1
+2019 | 6 | 1
+2019 | 9 | 3
+2019 | 11 | 5
+2019 | 12 | 1
+2020 | 1 | 3
+2020 | 2 | 2
+2020 | 3 | 4
+2020 | 4 | 2
+2020 | 5 | 2
+2020 | 6 | 1
 
 </p>
 </details>
 
 ## Задача №65
-### Дано
-* 
-### Решение задачи №65
+**Дано**
+* Необходимо вывести рейтинг для комнат, которые хоть раз арендовали, как среднее значение рейтинга отзывов округленное до целого вниз.
+* Поля в результирующей таблице: **room_id**, **rating**
+* Используйте конструкцию "as rating" для вывода рейтинга.
+**Решение задачи №65**
 ```sql
-
+select res.room_id, floor(avg(re.rating)) as rating from Reservations as res
+	join Reviews as re on re.reservation_id=res.id 
+	group by res.room_id;
 ```
 <details><summary>Результат выполнения №65</summary>
 <p>
 
-
+room_id | rating
+-- | --
+1 | 4
+16 | 4
+21 | 2
+19 | 3
+8 | 5
+7 | 4
+5 | 2
+50 | 5
+49 | 4
+48 | 5
+17 | 4
+14 | 1
+39 | 2
+38 | 3
 
 </p>
 </details>
 
 ## Задача №66
-### Дано
-* 
-### Решение задачи №66
+**Дано**
+* Вывести список комнат со всеми удобствами (наличие ТВ, интернета, кухни и кондиционера), а также общее количество дней и сумму за все дни аренды каждой из таких комнат.
+* Поля в результирующей таблице: **home_type**, **address**, **days**, **total_fee**
+* Используйте конструкции "as days" и "as total_fee" для вывода количества дней и суммы аренды, соответственно.
+* Если комната не сдавалась, то количество дней и сумму вывести как 0.
+**Решение задачи №66**
 ```sql
 
 ```
