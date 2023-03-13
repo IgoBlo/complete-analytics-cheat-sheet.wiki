@@ -2433,87 +2433,255 @@ room_id | rating
 * Если комната не сдавалась, то количество дней и сумму вывести как 0.
 **Решение задачи №66**
 ```sql
-
+select
+        r.home_type
+       ,r.address
+       ,coalesce(sum(day(res.end_date)-day(res.start_date)), 0) as days
+       ,coalesce(sum(res.total), 0)                             as total_fee
+from
+         Rooms r
+         left join
+                Reservations res  
+                  on
+                           res.room_id = r.id
+where
+        r.has_tv           != 0
+        and r.has_internet != 0
+        and r.has_kitchen  != 0
+        and r.has_air_con  != 0
+group by
+        r.address
+       ,r.home_type
+;
 ```
 <details><summary>Результат выполнения №66</summary>
 <p>
 
-
+home_type | address | days | total_fee
+-- | -- | -- | --
+Entire home/apt | 11249, North 8th Street, New York | 6 | 1660
+Entire home/apt | 11216, Bergen Street, New York | 19 | 1881
+Private room | 11217, 5th Avenue, New York | 0 | 0
+Shared room | 10002, East Broadway, New York | 0 | 0
 
 </p>
 </details>
 
 ## Задача №67
 **Дано**
-* 
+* Вывести время отлета и время прилета для каждого перелета в формате "ЧЧ:ММ, ДД.ММ - ЧЧ:ММ, ДД.ММ", где часы и минуты с ведущим нулем, а день и месяц без.
+* Поля в результирующей таблице: *flight_time*
 **Решение задачи №67**
 ```sql
-
+select
+              concat(date_format(time_out, '%H:%i, %e.%c'), ' - ', date_format(time_in, '%H:%i, %e.%c')) as flight_time
+from
+       Trip;
 ```
 <details><summary>Результат выполнения №67</summary>
 <p>
 
-
+flight_time
+--
+14:30, 1.1 - 17:50, 1.1
+08:12, 1.1 - 11:45, 1.1
+16:20, 1.1 - 03:40, 2.1
+09:00, 1.1 - 19:50, 1.1
+09:35, 1.1 - 11:23, 1.1
+17:55, 1.1 - 20:01, 1.1
+06:12, 1.1 - 08:01, 1.1
+12:35, 1.1 - 14:30, 1.1
+15:42, 1.1 - 17:39, 1.1
+22:50, 1.1 - 00:48, 2.1
+23:30, 1.1 - 01:11, 2.1
+04:00, 1.1 - 05:45, 1.1
+01:00, 1.1 - 11:00, 1.1
+12:00, 1.1 - 02:00, 2.1
+03:00, 1.1 - 13:00, 1.1
+14:00, 1.1 - 06:00, 2.1
+09:00, 1.1 - 20:00, 1.1
+18:00, 1.1 - 08:00, 2.1
+18:00, 1.1 - 06:00, 2.1
+22:00, 1.1 - 12:00, 2.1
+03:00, 1.1 - 04:00, 1.1
+22:00, 1.1 - 23:00, 1.1
 
 </p>
 </details>
 
 ## Задача №68
 **Дано**
-* 
+* Для каждой комнаты, которую снимали как минимум 1 раз, найдите имя человека, снимавшего ее последний раз, и дату, когда он выехал
+* Поля в результирующей таблице: *room_id*, *name*, *end_date*
 **Решение задачи №68**
 ```sql
-
+with t as
+     (
+              select
+                       room_id
+                     , max(end_date) as end_date
+              from
+                       Reservations
+              group by
+                       room_id
+              having
+                       count(*) > 0
+     )
+     
+select
+       res.room_id
+     , u.name
+     , res.end_date
+from
+       Reservations as res
+       join
+              t
+              on
+                     t.room_id      = res.room_id
+                     and t.end_date = res.end_date
+       join
+              Users as u
+              on
+                     u.id = res.user_id;
 ```
 <details><summary>Результат выполнения №68</summary>
 <p>
 
-
+room_id | name | end_date
+-- | -- | --
+1 | Michael Douglas | 2019-02-04T12:00:00.000Z
+2 | Michael Caine | 2020-03-23T09:00:00.000Z
+13 | Sylvester Stallone | 2020-04-21T10:00:00.000Z
+16 | Pierce Brosnan | 2019-06-24T10:00:00.000Z
+21 | Alan Rickman | 2020-02-29T10:00:00.000Z
+19 | Samuel L. Jackson | 2020-05-02T10:00:00.000Z
+8 | Angelina Jolie | 2020-01-21T12:00:00.000Z
+7 | Steve Martin | 2019-09-17T10:00:00.000Z
+5 | Russell Crowe | 2020-05-15T10:00:00.000Z
+50 | Harrison Ford | 2019-11-25T11:00:00.000Z
+49 | Bruce Willis | 2020-06-11T10:00:00.000Z
+48 | George Clooney | 2019-11-10T10:00:00.000Z
+32 | Russell Crowe | 2020-01-18T13:00:00.000Z
+17 | Catherine Zeta-Jones | 2019-11-05T09:00:00.000Z
+25 | Bruce Willis | 2020-04-22T09:00:00.000Z
+14 | Catherine Zeta-Jones | 2020-02-12T10:00:00.000Z
+39 | Catherine Zeta-Jones | 2019-12-09T10:00:00.000Z
+38 | Kevin Costner | 2020-03-23T10:00:00.000Z
 
 </p>
 </details>
 
 ## Задача №69
 **Дано**
-* 
+* Вывести идентификаторы всех владельцев комнат, что размещены на сервисе бронирования жилья и сумму, которую они заработали
+* Поля в результирующей таблице: *owner_id*, *total_earn*
 **Решение задачи №69**
 ```sql
-
+with t as
+  (select distinct owner_id,
+                   id
+   from Rooms)
+select t.owner_id,
+       if(sum(total) is null, 0, sum(total)) as total_earn
+from t
+left join Reservations res on res.room_id = t.id
+group by owner_id;
 ```
 <details><summary>Результат выполнения №69</summary>
 <p>
 
-
+owner_id | total_earn
+-- | --
+1 | 3708
+11 | 2679
+14 | 1556
+19 | 1660
+17 | 1881
+4 | 240
+3 | 160
+15 | 2475
+16 | 330
+30 | 260
+23 | 240
+12 | 340
+25 | 150
+2 | 0
+6 | 0
+7 | 0
+8 | 0
+10 | 0
+13 | 0
+18 | 0
+20 | 0
+21 | 0
+22 | 0
+24 | 0
+26 | 0
+27 | 0
+28 | 0
+29 | 0
+31 | 0
+32 | 0
 
 </p>
 </details>
 
 ## Задача №70
 **Дано**
-* 
+* Необходимо категоризовать жилье на economy, comfort, premium по цене соответственно <= 100, 100 < цена < 200, >= 200. В качестве результата вывести таблицу с названием категории и количеством жилья, попадающего в данную категорию
+* Поля в результирующей таблице: *category*, *count*
 **Решение задачи №70**
 ```sql
+with t as(select 
+    case 
+        when price <= 100 then 'economy'
+        when price >= 200 then 'premium'
+        else 'comfort' 
+    end category 
+from Rooms)
 
+select category, count(*) as 'count' from t 
+group by category
+order by count desc;
 ```
 <details><summary>Результат выполнения №70</summary>
 <p>
 
-
+category | count
+-- | --
+economy | 24
+comfort | 22
+premium | 4
 
 </p>
 </details>
 
 ## Задача №71
 **Дано**
-* 
+* Найдите какой процент пользователей, зарегистрированных на сервисе бронирования, хоть раз арендовали или сдавали в аренду жилье. Результат округлите до сотых.
+* Поля в результирующей таблице: *percent*
+* Используйте конструкцию "as percent" для вывода процента активных пользователей. Пример, формата ответ - 65.23
 **Решение задачи №71**
 ```sql
-
+with t as (
+             (select user_id
+              from Reservations
+              group by user_id)
+           union
+             (select owner_id
+              from Reservations res
+              join Rooms r on res.room_id = r.id
+              group by owner_id))
+select round(count(t.user_id) * 100 / count(distinct u.id), 2) as 'percent'
+from Users u
+left join t on t.user_id = u.id;
 ```
 <details><summary>Результат выполнения №71</summary>
 <p>
 
-
+|percent|
+|--|
+|75.76|
 
 </p>
 </details>
