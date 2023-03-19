@@ -377,3 +377,798 @@ R3
 
 </p>
 </details>
+
+## Task [ID 9992](https://platform.stratascratch.com/coding/9992-find-artists-that-have-been-on-spotify-the-most-number-of-times?code_type=1)
+
+```sql
+SELECT artist,
+       COUNT(*)
+FROM spotify_worldwide_daily_song_ranking
+GROUP BY artist
+ORDER BY COUNT DESC;
+```
+
+<details><summary>Result</summary>
+<p>
+
+artist | count
+-- | --
+Kendrick Lamar | 9
+Ed Sheeran | 5
+Migos | 2
+Wisin | 2
+The Chainsmokers | 2
+Matoma | 2
+Petit Biscuit | 2
+Khalid | 2
+Sia | 2
+Manuel Turizo | 2
+Zara Larsson | 2
+Siboy | 1
+Haloo Helsinki! | 1
+Martin Jensen | 1
+Jonas Blue | 1
+Sam Smith | 1
+Fifth Harmony | 1
+Alessia Cara | 1
+DJ Snake | 1
+Little Mix | 1
+Adele | 1
+Christina Perri | 1
+Katharine McPhee | 1
+Noah Cyrus | 1
+Sertab Erener | 1
+Diva Faune | 1
+Jesse McCartney | 1
+Murat Boz | 1
+XXXTENTACION | 1
+Jax Jones | 1
+Emma Stone | 1
+DJ Khaled | 1
+DNCE | 1
+Dadju | 1
+Post Malone | 1
+Martin Garrix | 1
+C. Tangana | 1
+Ellinoora | 1
+Lauv | 1
+Girls' Generation | 1
+Taylor Swift | 1
+Calvin Harris | 1
+Passenger | 1
+Demi Lovato | 1
+Alan Walker | 1
+French Montana | 1
+Desiigner | 1
+Enzo Ortiz | 1
+Bruno Mars | 1
+Romeo Santos | 1
+J-AX | 1
+Extreme | 1
+G-Eazy | 1
+Ofenbach | 1
+Jake La Furia | 1
+Eartha Kitt | 1
+Lartiste | 1
+Ariana Grande | 1
+Skrillex | 1
+Ermal Meta | 1
+Piolo Pascual | 1
+Still Fresh | 1
+Maroon 5 | 1
+Sagopa Kajmer | 1
+Chris Jeday | 1
+Kaaris | 1
+Eric Chou | 1
+Lil Peep | 1
+Selena Gomez | 1
+Charlie Puth | 1
+Kygo | 1
+MYMP | 1
+Nicky Jam | 1
+
+</p>
+</details>
+
+## Task [ID 9688](https://platform.stratascratch.com/coding/9688-churro-activity-date?code_type=1)
+
+```sql
+SELECT activity_date,
+       pe_description
+FROM los_angeles_restaurant_health_inspections
+WHERE facility_name = 'STREET CHURROS'
+  AND score < 95;
+```
+
+<details><summary>Result</summary>
+<p>
+
+activity_date | pe_description
+-- | --
+2017-12-29 | RESTAURANT (0-30) SEATS LOW RISK
+2016-12-01 | RESTAURANT (0-30) SEATS LOW RISK
+2016-06-16 | RESTAURANT (0-30) SEATS LOW RISK
+
+</p>
+</details>
+
+## Task [ID 9663](https://platform.stratascratch.com/coding/9663-find-the-most-profitable-company-in-the-financial-sector-of-the-entire-world-along-with-its-continent?code_type=1)
+
+```sql
+SELECT company,
+       continent
+FROM forbes_global_2010_2014
+WHERE sector = 'Financials'
+  AND profits =
+    (SELECT MAX(profits)
+     FROM forbes_global_2010_2014);
+```
+
+<details><summary>Result</summary>
+<p>
+
+company | continent
+-- | --
+ICBC | Asia
+
+</p>
+</details>
+
+## Task [ID 10003](https://platform.stratascratch.com/coding/10003-lyft-driver-wages?code_type=1)
+
+```sql
+SELECT *
+FROM lyft_drivers
+WHERE yearly_salary <= 30000
+  OR yearly_salary > 70000;
+```
+
+<details><summary>Result</summary>
+<p>
+
+index | start_date | end_date | yearly_salary
+-- | -- | -- | --
+10 | 2018-04-25 | 2018-04-28 | 79536
+14 | 2015-11-30 | 2018-04-24 | 89270
+15 | 2018-05-29 |   | 87766
+17 | 2017-05-07 |   | 88828
+18 | 2018-11-09 |   | 82993
+20 | 2015-04-23 | 2017-01-30 | 71683
+22 | 2016-12-25 |   | 85329
+23 | 2015-05-11 | 2018-03-29 | 72366
+24 | 2018-03-24 | 2019-01-04 | 84812
+26 | 2016-05-12 | 2018-10-02 | 88599
+27 | 2017-03-26 |   | 85792
+29 | 2016-03-30 | 2018-08-10 | 29866
+31 | 2016-11-01 |   | 82028
+35 | 2018-10-19 | 2018-11-23 | 90920
+41 | 2017-06-27 | 2017-12-29 | 90137
+47 | 2018-06-12 |   | 76924
+49 | 2015-10-06 | 2016-11-27 | 27194
+55 | 2016-12-02 |   | 29542
+62 | 2017-08-24 | 2019-01-27 | 74691
+63 | 2018-07-02 |   | 75327
+64 | 2015-08-03 |   | 26376
+65 | 2015-04-25 | 2018-01-15 | 29007
+68 | 2018-07-22 |   | 88997
+71 | 2017-08-03 |   | 85436
+72 | 2016-01-09 |   | 72586
+73 | 2018-02-14 |   | 85246
+75 | 2018-11-04 |   | 91064
+76 | 2015-02-08 | 2015-12-15 | 83653
+79 | 2016-10-18 |   | 77622
+80 | 2017-12-13 | 2018-11-29 | 71852
+86 | 2018-03-30 | 2019-03-29 | 70230
+89 | 2015-10-18 | 2018-02-03 | 80809
+90 | 2017-04-08 |   | 91980
+91 | 2015-09-21 | 2018-05-24 | 75975
+92 | 2018-12-07 |   | 83824
+94 | 2018-06-09 |   | 89381
+
+</p>
+</details>
+
+## Task [ID 10087](https://platform.stratascratch.com/coding/10087-find-all-posts-which-were-reacted-to-with-a-heart?code_type=1)
+
+```sql
+SELECT DISTINCT post.*
+FROM facebook_posts post
+JOIN facebook_reactions react ON post.post_id = react.post_id
+WHERE reaction = 'heart';
+```
+
+<details><summary>Result</summary>
+<p>
+
+post_id | poster | post_text | post_keywords | post_date
+-- | -- | -- | -- | --
+1 | 1 | Lebron James is top class. | [basketball,lebron_james,nba] | 2019-01-02
+
+</p>
+</details>
+
+## Task [ID 9972](https://platform.stratascratch.com/coding/9972-find-the-base-pay-for-police-captains?code_type=1)
+
+```sql
+SELECT employeename,
+       basepay
+FROM sf_public_salaries
+WHERE jobtitle ilike '%captain%';
+```
+
+<details><summary>Result</summary>
+<p>
+
+employeename | basepay
+-- | --
+PATRICIA JACKSON | 99722
+TERESA BARRETT | 188328.08
+ANNA BROWN | 102571.24
+DOUGLAS MCEACHERN | 194566.01
+JOHN LOFTUS | 188341.62
+
+</p>
+</details>
+
+## Task [ID 10176](https://platform.stratascratch.com/coding/10176-bikes-last-used?code_type=1)
+
+```sql
+SELECT bike_number,
+       end_time
+FROM dc_bikeshare_q1_2012
+WHERE end_time in
+    (SELECT MAX(end_time)
+     FROM dc_bikeshare_q1_2012
+     GROUP BY bike_number);
+```
+
+<details><summary>Result</summary>
+<p>
+
+bike_number | end_time
+-- | --
+W00576 | 2012-03-25 10:40:00
+W00011 | 2012-03-28 19:11:00
+W01215 | 2012-03-12 22:37:00
+W00455 | 2012-03-12 20:15:00
+W00300 | 2012-02-03 09:16:00
+W01352 | 2012-03-30 20:00:00
+W00089 | 2012-03-10 16:58:00
+W01158 | 2012-02-09 21:45:00
+W00653 | 2012-03-29 17:38:00
+W01398 | 2012-02-18 09:01:00
+W01278 | 2012-03-31 19:28:00
+W00356 | 2012-02-22 08:37:00
+W00211 | 2012-03-22 17:17:00
+W00724 | 2012-01-19 20:45:00
+W01006 | 2012-03-31 10:44:00
+W00034 | 2012-03-14 17:40:00
+W01242 | 2012-03-31 09:24:00
+W00688 | 2012-03-23 18:13:00
+W01330 | 2012-03-29 15:20:00
+W00380 | 2012-01-05 08:34:00
+W00932 | 2012-03-16 08:33:00
+W01241 | 2012-03-25 14:06:00
+W00448 | 2012-03-17 13:40:00
+W01296 | 2012-03-14 21:24:00
+W00127 | 2012-02-01 08:04:00
+W00679 | 2012-02-10 13:09:00
+W00345 | 2012-03-14 20:24:00
+W01331 | 2012-03-15 19:07:00
+W01194 | 2012-03-22 18:30:00
+W00191 | 2012-01-08 11:54:00
+W01271 | 2012-03-13 07:40:00
+W00454 | 2012-02-13 19:00:00
+W01023 | 2012-03-20 20:22:00
+W00606 | 2012-03-01 18:14:00
+W00361 | 2012-03-18 18:33:00
+W01213 | 2012-01-01 01:23:00
+W00566 | 2012-01-07 21:04:00
+W00801 | 2012-03-13 07:15:00
+W00573 | 2012-03-23 07:49:00
+W01405 | 2012-03-14 07:27:00
+W00501 | 2012-03-28 12:54:00
+W01336 | 2012-03-22 21:23:00
+W00471 | 2012-02-18 15:31:00
+W00813 | 2012-02-10 21:46:00
+W00506 | 2012-03-12 06:46:00
+W01310 | 2012-03-14 23:13:00
+W00746 | 2012-03-22 17:05:00
+W01284 | 2012-01-17 11:51:00
+W00495 | 2012-03-03 14:42:00
+W00021 | 2012-02-18 12:29:00
+W01309 | 2012-03-06 09:42:00
+W00173 | 2012-01-15 20:48:00
+W00585 | 2012-02-14 19:20:00
+W01048 | 2012-03-31 09:05:00
+W00270 | 2012-03-31 12:10:00
+W01417 | 2012-02-13 15:24:00
+w00644 | 2012-03-26 16:58:00
+W01374 | 2012-03-24 11:06:00
+W00983 | 2012-01-13 09:12:00
+W00412 | 2012-03-02 08:57:00
+W00075 | 2012-01-28 16:14:00
+W00754 | 2012-01-22 20:24:00
+W00092 | 2012-03-12 18:34:00
+W00418 | 2012-01-24 11:08:00
+W01074 | 2012-01-18 22:23:00
+W00926 | 2012-03-21 18:03:00
+W00208 | 2012-02-03 19:36:00
+W01409 | 2012-02-20 17:13:00
+W00763 | 2012-03-15 13:21:00
+W00595 | 2012-03-05 07:26:00
+W00133 | 2012-01-13 18:05:00
+W00888 | 2012-01-10 14:17:00
+W01124 | 2012-02-03 19:17:00
+W00519 | 2012-02-09 18:02:00
+W00395 | 2012-01-24 23:42:00
+W01153 | 2012-03-01 18:09:00
+W00594 | 2012-01-14 16:27:00
+W01307 | 2012-02-08 07:34:00
+W01400 | 2012-02-20 08:54:00
+W00677 | 2012-03-11 10:21:00
+W01155 | 2012-03-21 08:47:00
+W00449 | 2012-02-17 19:19:00
+W00611 | 2012-03-23 12:24:00
+W01226 | 2012-03-23 15:27:00
+W01344 | 2012-02-23 00:26:00
+W01408 | 2012-03-25 17:03:00
+W00426 | 2012-03-21 17:51:00
+W00793 | 2012-02-14 14:15:00
+W01231 | 2012-03-12 09:02:00
+W00497 | 2012-03-21 19:44:00
+W00661 | 2012-03-06 12:55:00
+W00560 | 2012-03-23 19:40:00
+W00590 | 2012-03-28 09:27:00
+W01468 | 2012-03-29 21:01:00
+W00892 | 2012-01-18 12:18:00
+W00522 | 2012-03-27 19:34:00
+W00332 | 2012-03-16 11:02:00
+W01097 | 2012-03-31 15:37:00
+
+</p>
+</details>
+
+## Task [ID 9653](https://platform.stratascratch.com/coding/9653-count-the-number-of-user-events-performed-by-macbookpro-users?code_type=1)
+
+```sql
+SELECT event_name,
+       COUNT(event_name)
+FROM playbook_events
+WHERE device = 'macbook pro'
+GROUP BY event_name;
+```
+
+<details><summary>Result</summary>
+<p>
+
+event_name | count
+-- | --
+home_page | 8
+like_message | 3
+login | 3
+view_inbox | 3
+send_message | 1
+search_autocomplete | 3
+
+</p>
+</details>
+
+# Medium
+
+## Task [ID 9650](https://platform.stratascratch.com/coding/9650-find-the-top-10-ranked-songs-in-2010?code_type=1)
+
+```sql
+SELECT group_name,
+       song_name,
+       year_rank
+FROM billboard_top_100_year_end
+WHERE YEAR = '2010'
+  AND year_rank < 11
+GROUP BY group_name,
+         song_name,
+         year_rank
+ORDER BY year_rank;
+```
+
+<details><summary>Result</summary>
+<p>
+
+group_name | song_name | year_rank
+-- | -- | --
+KE$HA | TiK ToK | 1
+LADY ANTEBELLUM | Need You Now | 2
+TRAIN | Hey, Soul Sister | 3
+KATY PERRY FEAT. SNOOP DOGG | California Gurls | 4
+USHER FEAT. WILL.I.AM | OMG | 5
+B.O.B FEAT. HAYLEY WILLIAMS | Airplanes | 6
+EMINEM FEAT. RIHANNA | Love The Way You Lie | 7
+LADY GAGA | Bad Romance | 8
+TAIO CRUZ | Dynamite | 9
+TAIO CRUZ FEAT. LUDACRIS | Break Your Heart | 10
+
+</p>
+</details>
+
+## Task [ID 9726](https://platform.stratascratch.com/coding/9726-classify-business-type?code_type=1)
+
+```sql
+SELECT DISTINCT business_name AS name,
+                CASE
+                    WHEN business_name ilike '%restaurant%' THEN 'restaurant'
+                    WHEN business_name ilike '%school%' THEN 'school'
+                    WHEN business_name ilike '%cafe%'
+                         OR business_name ilike '%café%'
+                         OR business_name ilike '%coffee%' THEN 'cafe'
+                    ELSE 'other'
+                END AS class
+FROM sf_restaurant_health_violations;
+```
+
+<details><summary>Result</summary>
+<p>
+
+name | class
+-- | --
+Starbucks | other
+TAWAN'S THAI FOOD | other
+Burger King 4525 | other
+Tacos San Buena | other
+BLOWFISH SUSHI | other
+Tai Hing Inc. | other
+ROYAL GROUND COFFEE | cafe
+China Fun Express | other
+Home Plate | other
+Samiramis Imports | other
+Modern Thai Inc. | other
+WING HING RESTAURANT | restaurant
+Salem Grocery | other
+DENMAN MIDDLE SCHOOL | school
+Sam Rong Cafe | cafe
+Hilton Financial District- Restaurant Seven Fifty | restaurant
+Batter Bakery | other
+PRESIDIO THEATRE | other
+Jay's Cheesesteak | other
+Extreme Pizza | other
+Events Management @ Legion of Honor | other
+Contrada | other
+The Castro Republic | other
+GOLDEN PRODUCE | other
+Subway #36339 | other
+Cathead's BBQ | other
+The Lord George | other
+LOS PANCHOS | other
+Golden Wok | other
+TSING TAO RESTAURANT | restaurant
+Starbucks Coffee Co | cafe
+IRVING PIZZA | other
+Pho Express | other
+Wines of California Wine Bar | other
+Pollo Campero | other
+Del Popolo LLC | other
+Gateway High/Kip Schools | school
+Carbon Grill | other
+Rock Japanese Cuisine | other
+Howard & 6th Street Food Market Inc. | other
+Poke Kana | other
+Castro Street Chevron | other
+Champa Garden | other
+Harvest Urban Market | other
+ABSINTHE PASTRY | other
+STARBUCKS COFFEE CO. #603 | cafe
+Earthbar | other
+Miller's East Coast Deli | other
+Annie's Hot Dogs & Pretzels | other
+Let's Be Frank | other
+T & L FOOD MARKET | other
+Westfield Food Court Scullery | other
+Ramzi's Cafe | cafe
+Andersen Bakery | other
+MONGKOK DIM SUM & RESTAURANT | restaurant
+Laguna Café | cafe
+Old Siam Thai Restaurant | restaurant
+PASITA'S BAKERY | other
+T & L Liquor Store Inc. | other
+Mixt Greens | other
+India Clay Oven Restaurant and Bar | restaurant
+Duboce Park Cafe | cafe
+Roxanne Cafe | cafe
+Dip, LLC | other
+Iza Ramen | other
+Rotee Express | other
+Cafe Insalata | cafe
+Azalina's | other
+Chez Julien | other
+A La Turca | other
+Tropisueño | other
+Belly Burger | other
+Souvla | other
+House of Xian Dumpling | other
+Pica Pica | other
+Hans Coffee Shop | cafe
+Seal Rock Inn Restaurant | restaurant
+Cadillac Market | other
+Crepe and Brioche, Inc. | other
+LA VICTORIA BAKERY | other
+Park Gyros Castro | other
+Straw | other
+Tenderloin Market & Deli | other
+Prospect | other
+Juice Craze | other
+Bubble Cafe | cafe
+JAVA ON OCEAN | other
+Rico Pan | other
+AK SUBS | other
+Wing Lum Cafe | cafe
+PANCHO'S | other
+Boos Voni | other
+Tacolicious | other
+VIP Coffee & Cake Shop | cafe
+A Mano | other
+Cream | other
+7-Eleven, Store 2366-21389F | other
+Heritage | other
+Rico Pan Bakery | other
+Fair Trade Cafe LLC | cafe
+Dim Sum Bistro | other
+Live Oak School | school
+Peet's Coffee & Tea | cafe
+Nabe | other
+The AA Bakery & Cafe | cafe
+Koja Kitchen CA01 | other
+City Super | other
+California Pizza Kitchen, Inc. | other
+Glaze Teriyaki | other
+John Chin Elementary School | school
+Soo Fong Restaurant | restaurant
+Stanford Court Hotel | other
+MARTHA & BROS. COFFEE CO | cafe
+Yerba Buena Tea Co (formerly Tea Smiths of SF) | other
+Brothers Restaurant | restaurant
+MV Taurus | other
+Marina Meats Inc. | other
+JIM'S RESTAURANT | restaurant
+Brendas Meat & Three | other
+Bayshore Taqueria | other
+Roadside Rosy's | other
+Coffee Cultures SOMA | cafe
+North Point Market | other
+MARTIN L. KING MIDDLE SCHOOL | school
+Minna SF Group LLC | other
+Cabin | other
+L & G Vietnamese Sandwich | other
+Taco Bell Cantina #31685 | other
+DONA TERE'S MARKET | other
+Pabu | other
+Jersey | other
+Ninki Sushi Bar & Restaurant | restaurant
+BALBOA HIGH SCHOOL | school
+Escape From New York Pizza | other
+David's Deli & Bistro | other
+Fresca Gardens, Inc | other
+ITALIAN AMERICAN SOCIAL CLUB | other
+95117 Premium Commissary Room | other
+MANIVANH THAI RESTAURANT | restaurant
+SAKANA BUNE RESTAURANT | restaurant
+Big Fish Little Fish Poke | other
+Cecilia's Pizza & Restaurant | restaurant
+Clay Oven Indian Cuisine | other
+Da Cafe | cafe
+Sushi Hon | other
+King of Thai Noodle House | other
+Little Vietnam Cafe | cafe
+IL BORGO | other
+Jackson Fillmore Trattoria | other
+NORTH BEACH PIZZA | other
+S & T Hong Kong Seafood | other
+La Quinta Restaurant | restaurant
+Maggie Cafe | cafe
+Golden Natural Foods | other
+Akira Japanese Restaurant | restaurant
+Buckhorn Grill | other
+Taqueria Dos Charros | other
+Wing Lee BBQ Restaurant | restaurant
+Man Sung Company | other
+Subway 30303 | other
+Sutter Pub and Restaurant | restaurant
+Pho Huynh Sang | other
+HAMANO SUSHI | other
+S. F. Gourmet Hot Dog Cart | other
+CLEMENT BBQ RESTAURANT | restaurant
+MICADO  RESTAURANT | restaurant
+Urban Putt | other
+AT&T - COMMISARY KITCHEN [145184] | other
+West Coast Wine & Cheese | other
+Dolores Park Outpost | other
+NEW EMMY'S RESTAURANT | restaurant
+SRI THAI CUISINE | other
+Restaurante Montecristo | restaurant
+Great Eastern Restaurant | restaurant
+Yummy Sticks | other
+Hot Pot Island | other
+King of Thai Noodles Cafe | cafe
+AT&T Park - Coffee and Ice Cream (5A+5B) | cafe
+Jiang Ling Cuisine Restaurant | restaurant
+SF BAGEL CO. (KATZ BAGELS) | other
+San Francisco Marriott Union Square - Main Kitchen | other
+SUBWAY #31419 | other
+Roma Pizzeria | other
+Lollipot | other
+Boss Supermarket | other
+Mizutani Sushi Bar | other
+Jane the Bakery | other
+YUMMA'S MED GRILL | other
+The Salvation Army | other
+Morning Brew Cafe | cafe
+Sharetea | other
+Old Blue | other
+Elephant Sushi | other
+CALIFORNIA PACIFIC MEDICAL CENTER | other
+Crepe Cafe | cafe
+My Ivy Corp. | other
+Tanuki Restaurant | restaurant
+Antonelli Brothers Meat, Fish, and Poultry Inc. | other
+Cafe Bean | cafe
+Ha Nam Ninh Restaurant | restaurant
+Project Juice | other
+New Regent Cafe | cafe
+SENIORE'S PIZZA | other
+Cafe Bakery | cafe
+PIZZA HUT #758280 | other
+Angel Cafe and Deli | cafe
+24 Hour Fitness Club, #273 | other
+SAFEWAY STORE #964 | other
+General Nutrition #302 | other
+Cafe Fiore | cafe
+Bellissimo Pizza | other
+24th and Folsom Eatery | other
+Starbucks Coffee | cafe
+Rusty's Southern LLC | other
+Mi Yucatan | other
+CHA-AM RESTAURANT | restaurant
+Allstars Cafe Inc | cafe
+Veraci Pizza | other
+Milkbomb Ice Cream | other
+Chowders | other
+House of Bagels | other
+New Luen Sing Fish Market | other
+Dragon Beaux | other
+Panuchos | other
+SH Dream Inc | other
+The Willows | other
+Hook a Cook | other
+Thai Cottage Restaurant | restaurant
+Blue Bottle Coffee | cafe
+Golden Kim Tar Restaurant | restaurant
+Hong Kong Clay Pot City Restaurant | restaurant
+Chinatown Restaurant | restaurant
+Bebebar Juice & Sandwich | other
+Kuma Sushi + Sake | other
+EL POLLO SUPREMO | other
+Francisco Middle School | school
+SO | other
+Tupelo | other
+TAQUERIA EL BUEN SABOR | other
+Split Bread | other
+Pho Luen Fat Bakery & Restaurant | restaurant
+Pectopah LLC | other
+PEKING WOK RESTAURANT | restaurant
+Castagnola's Restaurant | restaurant
+Red Jade Restaurant | restaurant
+The Grove - Design District | other
+Expressions Snack Bar | other
+Dragoneats | other
+Cafe Broadway | cafe
+Toy Boat Dessert Cafe | cafe
+Kate O'Brien's | other
+SEGAFREDO | other
+Hong Kee & Kim | other
+The Bindery | other
+Surisan | other
+J.B.'S PLACE | other
+Luke's Local Inc. | other
+Flores | other
+Southern Comfort Kitchen | other
+The Good Life Grocery | other
+Keep It, Inc. | other
+LA ALTENA | other
+Quickly | other
+Bursa | other
+Washington Bakery & Restaurant | restaurant
+In-N-Out Burger | other
+
+</p>
+</details>
+
+## Task [ID 9728](https://platform.stratascratch.com/coding/9728-inspections-that-resulted-in-violations?code_type=1)
+
+```sql
+SELECT COUNT(*),
+       date_part('year', inspection_date) AS date
+FROM sf_restaurant_health_violations
+WHERE business_name = 'Roxanne Cafe'
+  AND violation_id IS NOT NULL
+GROUP BY date;
+```
+
+<details><summary>Result</summary>
+<p>
+
+count | date
+-- | --
+5 | 2015
+2 | 2016
+3 | 2018
+
+</p>
+</details>
+
+## Task []()
+
+```sql
+
+```
+
+<details><summary>Result</summary>
+<p>
+
+
+
+</p>
+</details>
+
+## Task []()
+
+```sql
+
+```
+
+<details><summary>Result</summary>
+<p>
+
+
+
+</p>
+</details>
+
+## Task []()
+
+```sql
+
+```
+
+<details><summary>Result</summary>
+<p>
+
+
+
+</p>
+</details>
+
+## Task []()
+
+```sql
+
+```
+
+<details><summary>Result</summary>
+<p>
+
+
+
+</p>
+</details>
+
+## Task []()
+
+```sql
+
+```
+
+<details><summary>Result</summary>
+<p>
+
+
+
+</p>
+</details>
