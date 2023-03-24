@@ -1103,49 +1103,77 @@ count | date
 </p>
 </details>
 
-## Task []()
+## Task [9781](https://platform.stratascratch.com/coding/9781-find-the-rate-of-processed-tickets-for-each-type?code_type=1)
 
 ```sql
-
+SELECT TYPE,
+       sum(CASE
+               WHEN processed=TRUE THEN 1
+               ELSE 0
+           END) ::Float / count(*) AS rate
+FROM facebook_complaints
+GROUP BY TYPE
 ```
 
 <details><summary>Result</summary>
 <p>
 
-
+type | rate
+-- | --
+0 | 0.667
+1 | 0.667
 
 </p>
 </details>
 
-## Task []()
+## Task [ID 9782](https://platform.stratascratch.com/coding/9782-customer-revenue-in-march?code_type=1)
 
 ```sql
-
+SELECT cust_id,
+       sum(total_order_cost) AS total
+FROM orders
+WHERE EXTRACT('MONTH'
+              FROM order_date :: TIMESTAMP) = 3
+  AND EXTRACT('YEAR'
+              FROM order_date :: TIMESTAMP) = 2019
+GROUP BY cust_id
+ORDER BY total DESC;
 ```
 
 <details><summary>Result</summary>
 <p>
 
-
+cust_id | total
+-- | --
+3 | 210
+15 | 150
+7 | 80
+12 | 20
 
 </p>
 </details>
 
-## Task []()
+## Task [ID 9894](https://platform.stratascratch.com/coding/9894-employee-and-manager-salaries?code_type=1)
 
 ```sql
-
+SELECT emp.first_name,
+       emp.salary
+FROM employee emp
+JOIN employee man ON emp.manager_id = man.id
+WHERE emp.salary > man.salary;
 ```
 
 <details><summary>Result</summary>
 <p>
 
-
+first_name | salary
+-- | --
+Richerd | 250000
 
 </p>
 </details>
 
-## Task []()
+## Task [ID 9897](https://platform.stratascratch.com/coding/9897-highest-salary-in-department?code_type=1)
 
 ```sql
 
