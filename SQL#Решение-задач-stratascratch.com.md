@@ -1321,8 +1321,8 @@ WHERE lower(description) ~* '(plum|cherry|rose|hazelnut)\y';
 <details><summary>Result</summary>
 <p>
 
-winery
---
+|winery|
+|--|
 Bella Piazza
 Bodega Noemaa de Patagonia
 Bodega Norton
