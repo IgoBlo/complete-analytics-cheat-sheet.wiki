@@ -1384,6 +1384,236 @@ Kassab's | 101
 ## Task [ID 10049](https://platform.stratascratch.com/coding/10049-reviews-of-categories?code_type=1)
 
 ```sql
+SELECT unnest(STRING_to_array(categories, ';')) AS cat,
+       SUM(review_count) total
+FROM yelp_business
+GROUP BY cat
+ORDER BY total DESC;
+```
+
+<details><summary>Result</summary>
+<p>
+
+cat | total
+-- | --
+Restaurants | 1703
+Food | 508
+Pizza | 456
+Chinese | 417
+Japanese | 350
+Gluten-Free | 344
+Sushi Bars | 331
+American (New) | 242
+Italian | 222
+Bars | 212
+Nightlife | 212
+Modern European | 197
+Sandwiches | 181
+Greek | 176
+Shopping | 174
+Event Planning & Services | 162
+Sports Bars | 151
+Health & Medical | 134
+Wine & Spirits | 120
+American (Traditional) | 120
+Vegan | 120
+Beer | 120
+Canadian (New) | 120
+Beauty & Spas | 114
+Middle Eastern | 101
+Lebanese | 101
+Mediterranean | 101
+Specialty Food | 96
+Venues & Event Spaces | 90
+Ice Cream & Frozen Yogurt | 89
+Desserts | 87
+Buffets | 87
+Fast Food | 74
+Breakfast & Brunch | 72
+Home Services | 65
+Doctors | 64
+Burgers | 61
+Eyewear & Opticians | 60
+Optometrists | 60
+Asian Fusion | 57
+Steakhouses | 56
+Professional Services | 55
+Ophthalmologists | 52
+Local Services | 51
+Mexican | 48
+Seafood | 46
+Dim Sum | 46
+Chicken Wings | 46
+Hair Salons | 44
+Fashion | 43
+Nail Salons | 43
+Pets | 41
+Pet Training | 41
+Pet Services | 41
+Pet Sitting | 41
+Coffee & Tea | 40
+French | 40
+Internet Service Providers | 35
+Utilities | 35
+Television Service Providers | 35
+Home & Garden | 33
+Caterers | 33
+Automotive | 32
+Pubs | 31
+Food Delivery Services | 30
+Used | 29
+Vintage & Consignment | 29
+Thrift Stores | 29
+Pet Groomers | 28
+Pet Stores | 28
+Salad | 27
+Personal Chefs | 27
+Bagels | 27
+Massage | 27
+Physical Therapy | 25
+Acupuncture | 25
+Car Dealers | 25
+Cosmetics & Beauty Supply | 24
+Hair Extensions | 24
+Blow Dry/Out Services | 24
+Dry Cleaning & Laundry | 22
+Laundry Services | 22
+Active Life | 21
+Tanning | 20
+Halal | 20
+Delis | 20
+Wholesalers | 20
+Skin Care | 20
+Kitchen & Bath | 20
+Hair Removal | 20
+Restaurant Supplies | 20
+Spray Tanning | 20
+Caribbean | 19
+Indian | 19
+Sewing & Alterations | 18
+Hotels & Travel | 18
+Cocktail Bars | 17
+Chiropractors | 17
+Medical Spas | 17
+Libraries | 16
+Public Services & Government | 16
+Arts & Entertainment | 15
+Car Rental | 15
+Women's Clothing | 14
+Traditional Chinese Medicine | 14
+Shaved Ice | 13
+Medical Centers | 13
+Dog Walkers | 13
+Water Stores | 13
+Cabinetry | 13
+Session Photography | 12
+Event Photography | 12
+Photographers | 12
+Swimwear | 11
+Financial Services | 11
+Lingerie | 11
+Rolfing | 10
+Barbeque | 10
+Contractors | 9
+Bakeries | 8
+Naturopathic/Holistic | 8
+Cosmetic Dentists | 8
+Wine Bars | 8
+General Dentistry | 8
+Dentists | 8
+Real Estate | 8
+Vietnamese | 8
+Wedding Planning | 8
+Fitness & Instruction | 7
+Fish & Chips | 7
+Laboratory Testing | 7
+Pest Control | 7
+Furniture Stores | 7
+Diagnostic Services | 7
+Banks & Credit Unions | 6
+Food Trucks | 6
+Heating & Air Conditioning/HVAC | 6
+Guns & Ammo | 6
+Walk-in Clinics | 6
+Gun/Rifle Ranges | 6
+Home Decor | 6
+German | 6
+Printing Services | 5
+Vape Shops | 5
+Electronics | 5
+Financial Advising | 5
+Property Management | 5
+Condominiums | 5
+Apartments | 5
+Tobacco Shops | 5
+Festivals | 5
+Notaries | 5
+Shipping Centers | 5
+Parks | 5
+Orthopedists | 4
+Trainers | 4
+Auto Detailing | 4
+Interval Training Gyms | 4
+Watch Repair | 4
+Furniture Repair | 4
+Sports Medicine | 4
+Boot Camps | 4
+Gyms | 4
+Dry Cleaning | 4
+Jewelry | 3
+Bikes | 3
+Home Staging | 3
+Interior Design | 3
+British | 3
+Sporting Goods | 3
+Curry Sausage | 3
+Men's Clothing | 3
+Cafes | 3
+Motorcycle Dealers | 3
+Schnitzel | 3
+Garage Door Services | 3
+Metal Fabricators | 3
+Hotels | 3
+Food Stands | 3
+Appliances & Repair | 3
+Pilates | 3
+Windows Installation | 3
+Bike Rentals | 3
+
+</p>
+</details>
+
+## Task [ID 10060](https://platform.stratascratch.com/coding/10060-top-cool-votes?code_type=1)
+
+```sql
+
+```
+
+<details><summary>Result</summary>
+<p>
+
+
+
+</p>
+</details>
+
+## Task []()
+
+```sql
+
+```
+
+<details><summary>Result</summary>
+<p>
+
+
+
+</p>
+</details>
+
+## Task []()
+
+```sql
 
 ```
 
