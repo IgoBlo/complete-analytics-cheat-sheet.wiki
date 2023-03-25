@@ -1176,18 +1176,212 @@ Richerd | 250000
 ## Task [ID 9897](https://platform.stratascratch.com/coding/9897-highest-salary-in-department?code_type=1)
 
 ```sql
-
+SELECT first_name,
+       department,
+       salary
+FROM employee
+WHERE id in
+    (SELECT id
+     FROM employee
+     WHERE department = 'Audit'
+     ORDER BY salary DESC
+     LIMIT 1)
+  OR id in
+    (SELECT id
+     FROM employee
+     WHERE department = 'Sales'
+     ORDER BY salary DESC
+     LIMIT 1)
+  OR id in
+    (SELECT id
+     FROM employee
+     WHERE department = 'Management'
+     ORDER BY salary DESC
+     LIMIT 1);
 ```
 
 <details><summary>Result</summary>
 <p>
 
-
+first_name | department | salary
+-- | -- | --
+Richerd | Management | 250000
+Mick | Sales | 2200
+Shandler | Audit | 1100
 
 </p>
 </details>
 
-## Task []()
+## Task [ID 9905](https://platform.stratascratch.com/coding/9905-highest-target-under-manager?code_type=1)
+
+```sql
+SELECT first_name,
+       target
+FROM salesforce_employees
+WHERE manager_id = 13
+  AND target =
+    (SELECT MAX(target)
+     FROM salesforce_employees
+     WHERE manager_id = 13);
+```
+
+<details><summary>Result</summary>
+<p>
+
+first_name | target
+-- | --
+Nicky | 400
+Steve | 400
+David | 400
+
+</p>
+</details>
+
+## Task [ID 9915](https://platform.stratascratch.com/coding/9915-highest-cost-orders?code_type=1)
+
+```sql
+WITH t AS
+  (SELECT *
+   FROM customers c
+   JOIN orders o ON c.id = o.cust_id
+   WHERE order_date > '2019-02-01'
+     AND order_date < '2019-05-01')
+SELECT first_name,
+       order_date,
+       sum(total_order_cost) AS total
+FROM t
+GROUP BY first_name,
+         order_date
+ORDER BY total DESC
+LIMIT 1;
+```
+
+<details><summary>Result</summary>
+<p>
+
+first_name | order_date | total
+-- | -- | --
+Jill | 2019-04-19 | 275
+
+</p>
+</details>
+
+## Task [ID 9942](https://platform.stratascratch.com/coding/9942-largest-olympics?code_type=1)
+
+```sql
+SELECT games,
+       count(DISTINCT name) atl
+FROM olympics_athletes_events
+GROUP BY games
+ORDER BY atl DESC
+LIMIT 1;
+```
+
+<details><summary>Result</summary>
+<p>
+
+games | atl
+-- | --
+1924 Summer | 118
+
+</p>
+</details>
+
+## Task [ID 9991](https://platform.stratascratch.com/coding/9991-top-ranked-songs?code_type=1)
+
+```sql
+SELECT trackname,
+       count(*) AS total
+FROM spotify_worldwide_daily_song_ranking
+WHERE POSITION = 1
+GROUP BY trackname
+ORDER BY total DESC;
+```
+
+<details><summary>Result</summary>
+<p>
+
+trackname | total
+-- | --
+HUMBLE. | 7
+Bad and Boujee (feat. Lil Uzi Vert) | 1
+Look What You Made Me Do | 1
+
+</p>
+</details>
+
+## Task [ID 10026](https://platform.stratascratch.com/coding/10026-find-all-wineries-which-produce-wines-by-possessing-aromas-of-plum-cherry-rose-or-hazelnut?code_type=1)
+
+```sql
+SELECT DISTINCT winery
+FROM winemag_p1
+WHERE lower(description) ~* '(plum|cherry|rose|hazelnut)\y';
+```
+
+<details><summary>Result</summary>
+<p>
+
+winery
+--
+Bella Piazza
+Bodega Noemaa de Patagonia
+Bodega Norton
+Bodegas La Guarda
+Boudreaux Cellars
+Caligiore
+Camlibag
+Catalina Sounds
+C. Donatiello
+Comtesse Therese
+Dashwood
+Geyser Peak
+Goldeneye
+Grandes Vinos y Vinedos
+Hopler
+Il Poggione
+La Capilla
+La Mannella
+Les Belles Collines
+Mannina Cellars
+Martin Ray
+Niebaum-Coppola
+Pine Ridge
+Roagna
+Sullivan
+Terra Valentine
+Valiano
+Vinaria din Vale
+Wolffer
+
+</p>
+</details>
+
+## Task [ID 10048](https://platform.stratascratch.com/coding/10048-top-businesses-with-most-reviews?code_type=1)
+
+```sql
+SELECT name,
+       SUM(review_count) AS rev
+FROM yelp_business
+GROUP BY name
+ORDER BY rev DESC
+LIMIT 5;
+```
+
+<details><summary>Result</summary>
+<p>
+
+name | rev
+-- | --
+Iron Chef | 331
+Jacs Dining and Tap House | 197
+Grimaldi's Pizzeria | 187
+Signs Restaurant | 120
+Kassab's | 101
+
+</p>
+</details>
+
+## Task [ID 10049](https://platform.stratascratch.com/coding/10049-reviews-of-categories?code_type=1)
 
 ```sql
 
