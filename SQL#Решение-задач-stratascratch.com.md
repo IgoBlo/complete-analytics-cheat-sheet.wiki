@@ -1705,13 +1705,22 @@ host_id | guest_id
 ## Task [ID 10156](https://platform.stratascratch.com/coding/10156-number-of-units-per-nationality?code_type=1)
 
 ```sql
-
+SELECT nationality,
+       count(DISTINCT u.unit_id)
+FROM airbnb_hosts h
+JOIN airbnb_units u ON u.host_id = h.host_id
+WHERE age < 30
+  AND u.unit_type = 'Apartment'
+GROUP BY nationality
+ORDER BY COUNT DESC;
 ```
 
 <details><summary>Result</summary>
 <p>
 
-
+nationality | count
+-- | --
+USA | 2
 
 </p>
 </details>
