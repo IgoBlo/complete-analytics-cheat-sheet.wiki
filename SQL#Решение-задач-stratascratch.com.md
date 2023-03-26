@@ -1586,32 +1586,58 @@ Bike Rentals | 3
 ## Task [ID 10060](https://platform.stratascratch.com/coding/10060-top-cool-votes?code_type=1)
 
 ```sql
-
+SELECT business_name,
+       review_text
+FROM yelp_reviews
+WHERE cool =
+    (SELECT max(cool)
+     FROM yelp_reviews);
 ```
 
 <details><summary>Result</summary>
 <p>
 
-
+business_name | review_text
+-- | --
+Roka Akor | I hate to admit it, but it had been a long while since my last visit to Roka Akor. I deserve a hand slap. But last week, I had the perfect excuse to p
+Lunardis | This is the nicest grocery store in the city. I actually met my wife at this grocery store while shopping for avocados.
 
 </p>
 </details>
 
-## Task []()
+## Task [ID 10064](https://platform.stratascratch.com/coding/10064-highest-energy-consumption?code_type=1)
 
 ```sql
-
+WITH t AS
+  (SELECT *
+   FROM fb_eu_energy
+   UNION SELECT *
+   FROM fb_asia_energy
+   UNION SELECT *
+   FROM fb_na_energy),
+     t1 AS
+  (SELECT date, SUM(consumption) AS total
+   FROM t
+   GROUP BY date)
+SELECT *
+FROM t1
+WHERE total =
+    (SELECT MAX(total)
+     FROM t1);
 ```
 
 <details><summary>Result</summary>
 <p>
 
-
+date | total
+-- | --
+2020-01-06 | 1250
+2020-01-07 | 1250
 
 </p>
 </details>
 
-## Task []()
+## Task [ID 10077](https://platform.stratascratch.com/coding/10077-income-by-title-and-gender?code_type=1)
 
 ```sql
 
