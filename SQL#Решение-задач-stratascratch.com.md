@@ -1640,6 +1640,85 @@ date | total
 ## Task [ID 10077](https://platform.stratascratch.com/coding/10077-income-by-title-and-gender?code_type=1)
 
 ```sql
+WITH t1 AS
+  (SELECT worker_ref_id,
+          SUM(bonus) AS tb
+   FROM sf_bonus
+   GROUP BY worker_ref_id),
+     t2 AS
+  (SELECT *,
+          salary + tb AS total
+   FROM sf_employee e
+   JOIN t1 ON t1.worker_ref_id = e.id)
+SELECT sex,
+       employee_title,
+       AVG(total)
+FROM t2
+GROUP BY sex,
+         employee_title;
+```
+
+<details><summary>Result</summary>
+<p>
+
+sex | employee_title | avg
+-- | -- | --
+M | Sales | 4600
+F | Manager | 209500
+M | Senior Sales | 5350
+M | Auditor | 2200
+
+</p>
+</details>
+
+## Task [ID 10078](https://platform.stratascratch.com/coding/10078-find-matching-hosts-and-guests-in-a-way-that-they-are-both-of-the-same-gender-and-nationality?code_type=1)
+
+```sql
+SELECT DISTINCT h.host_id,
+                g.guest_id
+FROM airbnb_hosts h
+JOIN airbnb_guests g ON h.nationality = g.nationality
+AND h.gender = g.gender;
+```
+
+<details><summary>Result</summary>
+<p>
+
+host_id | guest_id
+-- | --
+1 | 5
+11 | 11
+8 | 3
+5 | 2
+0 | 9
+10 | 6
+3 | 7
+6 | 4
+2 | 1
+7 | 10
+9 | 8
+4 | 0
+
+</p>
+</details>
+
+## Task [ID 10156](https://platform.stratascratch.com/coding/10156-number-of-units-per-nationality?code_type=1)
+
+```sql
+
+```
+
+<details><summary>Result</summary>
+<p>
+
+
+
+</p>
+</details>
+
+## Task []()
+
+```sql
 
 ```
 
