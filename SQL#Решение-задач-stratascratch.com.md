@@ -1856,7 +1856,7 @@ b11cd744-101d-409b-9a55-7e151f2e79d5 | 1 | 16
 </p>
 </details>
 
-## Task []()
+## Task [ID 10322](https://platform.stratascratch.com/coding/10322-finding-user-purchases?code_type=1)
 
 ```sql
 
@@ -1870,7 +1870,7 @@ b11cd744-101d-409b-9a55-7e151f2e79d5 | 1 | 16
 </p>
 </details>
 
-## Task []()
+## Task [ID 10352](https://platform.stratascratch.com/coding/10352-users-by-avg-session-time?code_type=1)
 
 ```sql
 
@@ -1883,6 +1883,36 @@ b11cd744-101d-409b-9a55-7e151f2e79d5 | 1 | 16
 
 </p>
 </details>
+
+## Task [ID 10353](https://platform.stratascratch.com/coding/10353-workers-with-the-highest-salaries?code_type=1)
+
+```sql
+
+```
+
+<details><summary>Result</summary>
+<p>
+
+
+
+</p>
+</details>
+
+## Task [ID 10354](https://platform.stratascratch.com/coding/10354-most-profitable-companies?code_type=1)
+
+```sql
+
+```
+
+<details><summary>Result</summary>
+<p>
+
+
+
+</p>
+</details>
+
+#Hard
 
 ## Task []()
 
