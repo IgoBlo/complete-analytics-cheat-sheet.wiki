@@ -1887,13 +1887,24 @@ b11cd744-101d-409b-9a55-7e151f2e79d5 | 1 | 16
 ## Task [ID 10353](https://platform.stratascratch.com/coding/10353-workers-with-the-highest-salaries?code_type=1)
 
 ```sql
-
+SELECT worker_title,
+       salary
+FROM worker w
+JOIN title t ON w.worker_id = t.worker_ref_id
+WHERE salary =
+    (SELECT salary
+     FROM worker
+     ORDER BY salary DESC
+     LIMIT 1);
 ```
 
 <details><summary>Result</summary>
 <p>
 
-
+worker_title | salary
+-- | --
+Asst. Manager | 500000
+Manager | 500000
 
 </p>
 </details>
@@ -1901,13 +1912,22 @@ b11cd744-101d-409b-9a55-7e151f2e79d5 | 1 | 16
 ## Task [ID 10354](https://platform.stratascratch.com/coding/10354-most-profitable-companies?code_type=1)
 
 ```sql
-
+SELECT company,
+       SUM(profits) AS prof
+FROM forbes_global_2010_2014
+GROUP BY company
+ORDER BY prof DESC
+LIMIT 3;
 ```
 
 <details><summary>Result</summary>
 <p>
 
-
+company | prof
+-- | --
+ICBC | 42.7
+Gazprom | 39
+Apple | 37
 
 </p>
 </details>
