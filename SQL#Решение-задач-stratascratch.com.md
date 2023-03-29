@@ -1934,7 +1934,7 @@ Apple | 37
 
 # Hard
 
-## Task []()
+## Task [ID 514](https://platform.stratascratch.com/coding/514-marketing-campaign-success-advanced?code_type=1)
 
 ```sql
 
@@ -1948,7 +1948,77 @@ Apple | 37
 </p>
 </details>
 
-## Task []()
+## Task [ID 9632](https://platform.stratascratch.com/coding/9632-host-popularity-rental-prices?code_type=1)
+
+```sql
+
+```
+
+<details><summary>Result</summary>
+<p>
+
+
+
+</p>
+</details>
+
+## Task [ID 9814](https://platform.stratascratch.com/coding/9814-counting-instances-in-text?code_type=1)
+
+```sql
+
+```
+
+<details><summary>Result</summary>
+<p>
+
+
+
+</p>
+</details>
+
+## Task [ID 10046](https://platform.stratascratch.com/coding/10046-top-5-states-with-5-star-businesses?code_type=1)
+
+```sql
+
+```
+
+<details><summary>Result</summary>
+<p>
+
+
+
+</p>
+</details>
+
+## Task [ID 10284](https://platform.stratascratch.com/coding/10284-popularity-percentage?code_type=1)
+
+```sql
+
+```
+
+<details><summary>Result</summary>
+<p>
+
+
+
+</p>
+</details>
+
+## Task [ID 10300](https://platform.stratascratch.com/coding/10300-premium-vs-freemium?code_type=1)
+
+```sql
+
+```
+
+<details><summary>Result</summary>
+<p>
+
+
+
+</p>
+</details>
+
+## Task [ID 10319](https://platform.stratascratch.com/coding/10319-monthly-percentage-difference?code_type=1)
 
 ```sql
 
