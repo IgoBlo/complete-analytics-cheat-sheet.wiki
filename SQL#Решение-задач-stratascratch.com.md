@@ -1859,13 +1859,37 @@ b11cd744-101d-409b-9a55-7e151f2e79d5 | 1 | 16
 ## Task [ID 10322](https://platform.stratascratch.com/coding/10322-finding-user-purchases?code_type=1)
 
 ```sql
-
+SELECT distinct(t1.user_id)
+FROM amazon_transactions t1
+JOIN amazon_transactions t2 ON t1.user_id = t2.user_id
+WHERE t1.created_at - t2.created_at BETWEEN 0 AND 7
+  AND t1.id != t2.id;
 ```
 
 <details><summary>Result</summary>
 <p>
 
-
+|user_id|
+|--|
+117
+105
+120
+100
+150
+141
+122
+114
+131
+112
+109
+133
+111
+110
+128
+129
+130
+143
+103
 
 </p>
 </details>
