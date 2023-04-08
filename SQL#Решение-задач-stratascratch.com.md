@@ -1873,13 +1873,34 @@ b11cd744-101d-409b-9a55-7e151f2e79d5 | 1 | 16
 ## Task [ID 10352](https://platform.stratascratch.com/coding/10352-users-by-avg-session-time?code_type=1)
 
 ```sql
-
+WITH t AS
+  (SELECT user_id,
+          AVG(EXTRACT(epoch
+                      FROM (page_exit - page_load))) AS avg_session_time
+   FROM
+     (SELECT user_id,
+             MAX(CASE
+                     WHEN action = 'page_load' THEN timestamp
+                 END) AS page_load,
+             MIN(CASE
+                     WHEN action = 'page_exit' THEN timestamp
+                 END) AS page_exit
+      FROM facebook_web_log
+      GROUP BY user_id,
+               DATE_TRUNC('day', timestamp)) sessions
+   GROUP BY user_id)
+SELECT *
+FROM t
+WHERE avg_session_time IS NOT NULL;
 ```
 
 <details><summary>Result</summary>
 <p>
 
-
+user_id | avg_session_time
+-- | --
+0 | 1883.5
+1 | 35
 
 </p>
 </details>
