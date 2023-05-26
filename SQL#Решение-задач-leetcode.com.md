@@ -34,10 +34,13 @@ JOIN Employee em ON ee.managerId = em.id
 WHERE ee.salary > em.salary;
 ```
 
-# Task [#]()
+# Task [#4](https://leetcode.com/problems/duplicate-emails)
 
 ```sql
-
+SELECT distinct(Email)
+FROM Person
+GROUP BY Email
+HAVING count(Email) > 1;
 ```
 
 # Task [#]()
