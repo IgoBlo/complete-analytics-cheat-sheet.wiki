@@ -1,7 +1,7 @@
 # Task source
 Tasks taken from the site https://leetcode.com
 
-# Task [#1](https://leetcode.com/problems/combine-two-tables)
+# Task [#1 combine-two-tables](https://leetcode.com/problems/combine-two-tables)
 
 ```sql
 SELECT p.firstName,
@@ -12,7 +12,7 @@ FROM Person p
 LEFT JOIN Address a ON p.personId = a.personId;
 ```
 
-# Task [#2](https://leetcode.com/problems/second-highest-salary)
+# Task [#2 second-highest-salary](https://leetcode.com/problems/second-highest-salary)
 
 ```sql
 SELECT MAX(salary) AS SecondHighestSalary
@@ -25,7 +25,7 @@ WHERE salary <
 LIMIT 1;
 ```
 
-# Task [#3](https://leetcode.com/problems/employees-earning-more-than-their-managers)
+# Task [#3 employees-earning-more-than-their-managers](https://leetcode.com/problems/employees-earning-more-than-their-managers)
 
 ```sql
 SELECT ee.name AS Employee
@@ -34,7 +34,7 @@ JOIN Employee em ON ee.managerId = em.id
 WHERE ee.salary > em.salary;
 ```
 
-# Task [#4](https://leetcode.com/problems/duplicate-emails)
+# Task [#4 duplicate-emails](https://leetcode.com/problems/duplicate-emails)
 
 ```sql
 SELECT distinct(Email)
