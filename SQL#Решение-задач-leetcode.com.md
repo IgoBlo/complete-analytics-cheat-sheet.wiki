@@ -43,10 +43,19 @@ GROUP BY Email
 HAVING count(Email) > 1;
 ```
 
-# Task [#]()
+# Task [#5 customers-who-never-order](https://leetcode.com/problems/customers-who-never-order)
 
 ```sql
-
+WITH t AS
+  (SELECT o.id AS ido,
+          o.customerId AS cust,
+          c.id AS idc,
+          c.name AS Customers
+   FROM Orders o
+   RIGHT JOIN Customers c ON c.id = o.customerId)
+SELECT Customers
+FROM t
+WHERE cust IS NULL;
 ```
 
 # Task [#]()
