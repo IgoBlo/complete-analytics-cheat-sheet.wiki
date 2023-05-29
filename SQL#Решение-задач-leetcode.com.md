@@ -58,10 +58,28 @@ FROM t
 WHERE cust IS NULL;
 ```
 
-# Task [#]()
+# Task [#6 department-highest-salary](https://leetcode.com/problems/department-highest-salary/)
 
 ```sql
-
+WITH t AS
+  (SELECT max(salary) AS max_it
+   FROM Employee
+   WHERE departmentId = '1'),
+     t1 AS
+  (SELECT max(salary) AS max_sales
+   FROM Employee
+   WHERE departmentId = '2')
+SELECT d.name AS Department,
+       e.name AS Employee,
+       e.salary AS Salary
+FROM Employee e
+JOIN Department d ON e.departmentId = d.id
+LEFT JOIN t ON e.Salary = t.max_it
+AND e.departmentId = '1'
+LEFT JOIN t1 ON e.Salary = t1.max_sales
+AND e.departmentId = '2'
+WHERE t.max_it IS NOT NULL
+  OR t1.max_sales IS NOT NULL;
 ```
 
 # Task [#]()
