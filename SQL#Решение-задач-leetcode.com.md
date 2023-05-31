@@ -75,13 +75,25 @@ LEFT JOIN t ON e.Salary = t.max_sal AND d.id = t.di
 WHERE t.max_sal IS NOT NULL;
 ```
 
-# Task [#]()
+# Task [#7 department-top-three-salaries](https://leetcode.com/problems/department-top-three-salaries/)
 
 ```sql
-
+SELECT d.name AS Department,
+       e.name AS Employee,
+       e.salary AS Salary
+FROM Employee e
+JOIN Department d ON e.departmentId = d.id
+WHERE
+    (SELECT COUNT(DISTINCT Salary)
+     FROM Employee
+     WHERE Salary > e.Salary
+       AND DepartmentId = d.Id ) < 3
+  AND e.DepartmentId = d.Id
+ORDER BY d.Id,
+         e.Salary DESC;
 ```
 
-# Task [#]()
+# Task [#8 ]()
 
 ```sql
 
