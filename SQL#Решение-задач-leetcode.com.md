@@ -93,7 +93,30 @@ ORDER BY d.Id,
          e.Salary DESC;
 ```
 
-# Task [#8 ]()
+# Task [#8 employee-bonus](https://leetcode.com/problems/employee-bonus/)
+
+```sql
+WITH t AS
+  (SELECT e.name AS name,
+          b.bonus AS bonus
+   FROM Employee e
+   LEFT JOIN Bonus b ON e.empId = b.empId)
+SELECT *
+FROM t
+WHERE bonus < 1000
+  OR bonus IS NULL;
+```
+
+# Task [#9 find-customer-referee](https://leetcode.com/problems/find-customer-referee)
+
+```sql
+SELECT name
+FROM Customer
+WHERE referee_id != 2
+  OR referee_id IS NULL;
+```
+
+# Task [#10 ]()
 
 ```sql
 
