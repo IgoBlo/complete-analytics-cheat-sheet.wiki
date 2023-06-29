@@ -116,7 +116,67 @@ WHERE referee_id != 2
   OR referee_id IS NULL;
 ```
 
-# Task [#10 ]()
+# Task [#10 customer-placing-the-largest-number-of-orders](https://leetcode.com/problems/customer-placing-the-largest-number-of-orders)
+
+```sql
+WITH t AS
+  (SELECT customer_number,
+          count(*) AS cns
+   FROM Orders
+   GROUP BY customer_number
+   ORDER BY cns DESC
+   LIMIT 1)
+SELECT customer_number
+FROM t;
+```
+
+# Task [#11 big-countries](https://leetcode.com/problems/big-countries)
+
+```sql
+SELECT name,
+       population,
+       area
+FROM World
+WHERE area >= 3000000
+  OR population >= 25000000;
+```
+
+# Task [#12 classes-more-than-5-students](https://leetcode.com/problems/classes-more-than-5-students)
+
+```sql
+WITH t AS
+  (SELECT CLASS,
+          count(*) AS s
+   FROM Courses
+   GROUP BY CLASS
+   HAVING s >= 5)
+SELECT CLASS
+FROM t;
+```
+
+# Task [#13 sales-person](https://leetcode.com/problems/sales-person)
+
+```sql
+SELECT name
+FROM SalesPerson
+WHERE sales_id not in
+    (SELECT sales_id
+     FROM Company
+     NATURAL JOIN Orders
+     WHERE name = 'RED')
+```
+
+# Task [#14 attention-coders-determine-if-three-sides-form-a-triangle-beats-98-54](https://leetcode.com/problems/triangle-judgement/solutions/3570676/attention-coders-determine-if-three-sides-form-a-triangle-beats-98-54)
+
+```sql
+SELECT *,
+       IF(x+y>z
+          AND y+z>x
+          AND z+x>y, "Yes", "No") AS triangle
+FROM Triangle
+```
+
+# Task [#15 ]()
 
 ```sql
 
