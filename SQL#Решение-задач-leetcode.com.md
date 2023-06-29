@@ -176,8 +176,13 @@ SELECT *,
 FROM Triangle
 ```
 
-# Task [#15 ]()
+# Task [#15 actors-and-directors-who-cooperated-at-least-three-times](https://leetcode.com/problems/actors-and-directors-who-cooperated-at-least-three-times)
 
 ```sql
-
+SELECT distinct(actor_id),
+       director_id
+FROM ActorDirector
+GROUP BY actor_id,
+         director_id
+HAVING count(timestamp) >= 3;
 ```
