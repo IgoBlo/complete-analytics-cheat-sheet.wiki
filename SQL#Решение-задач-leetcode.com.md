@@ -186,3 +186,14 @@ GROUP BY actor_id,
          director_id
 HAVING count(timestamp) >= 3;
 ```
+
+# Task [#16 product-sales-analysis-i](https://leetcode.com/problems/product-sales-analysis-i)
+
+```sql
+SELECT product_name,
+       YEAR,
+       price
+FROM Sales s
+JOIN Product p ON p.product_id = s.product_id
+GROUP BY s.sale_id;
+```
