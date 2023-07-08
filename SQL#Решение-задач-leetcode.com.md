@@ -197,3 +197,13 @@ FROM Sales s
 JOIN Product p ON p.product_id = s.product_id
 GROUP BY s.sale_id;
 ```
+
+# Task [#17 not-boring-movies](https://leetcode.com/problems/not-boring-movies)
+
+```sql
+SELECT *
+FROM Cinema
+WHERE description != "boring"
+  AND mod(id, 2) != 0
+ORDER BY rating DESC;
+```
