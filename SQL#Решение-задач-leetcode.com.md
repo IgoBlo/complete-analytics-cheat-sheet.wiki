@@ -207,3 +207,16 @@ WHERE description != "boring"
   AND mod(id, 2) != 0
 ORDER BY rating DESC;
 ```
+
+# Task [#18 employees-whose-manager-left-the-company](https://leetcode.com/problems/employees-whose-manager-left-the-company/)
+
+```sql
+SELECT employee_id
+FROM Employees
+WHERE manager_id IS NOT NULL
+  AND salary < 30000
+  AND manager_id not in
+    (SELECT employee_id
+     FROM Employees)
+ORDER BY employee_id;
+```
