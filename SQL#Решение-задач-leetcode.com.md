@@ -1,4 +1,4 @@
-# Task source
+# Tasks source
 Tasks taken from the site https://leetcode.com
 
 # Task [#1 combine-two-tables](https://leetcode.com/problems/combine-two-tables)
