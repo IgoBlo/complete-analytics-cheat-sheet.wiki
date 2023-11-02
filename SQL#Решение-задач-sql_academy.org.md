@@ -1,5 +1,5 @@
-# Источник задач
-Задачи взяты с [https://sql-academy.org](https://sql-academy.org)
+# Tasks source
+Tasks taken from the site [https://sql-academy.org](https://sql-academy.org)
 
 # Схема и таблицы БД "Авиаперелеты"
 ![image](https://user-images.githubusercontent.com/33627510/220900823-7b4c8132-ae6b-4f9c-9d67-629aeb8de407.png)
