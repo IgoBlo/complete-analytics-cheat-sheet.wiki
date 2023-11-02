@@ -1,4 +1,4 @@
-# Task source
+# Tasks source
 Tasks taken from the site [https://platform.stratascratch.com](https://platform.stratascratch.com)
 
 # Easy
