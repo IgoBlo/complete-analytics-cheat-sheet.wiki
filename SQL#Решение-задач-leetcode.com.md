@@ -58,7 +58,7 @@ FROM t
 WHERE cust IS NULL;
 ```
 
-# Task [#6 department-highest-salary](https://leetcode.com/problems/department-highest-salary/)
+# Task [#6 department-highest-salary](https://leetcode.com/problems/department-highest-salary)
 
 ```sql
 WITH t AS
@@ -75,7 +75,7 @@ LEFT JOIN t ON e.Salary = t.max_sal AND d.id = t.di
 WHERE t.max_sal IS NOT NULL;
 ```
 
-# Task [#7 department-top-three-salaries](https://leetcode.com/problems/department-top-three-salaries/)
+# Task [#7 department-top-three-salaries](https://leetcode.com/problems/department-top-three-salaries)
 
 ```sql
 SELECT d.name AS Department,
@@ -93,7 +93,7 @@ ORDER BY d.Id,
          e.Salary DESC;
 ```
 
-# Task [#8 employee-bonus](https://leetcode.com/problems/employee-bonus/)
+# Task [#8 employee-bonus](https://leetcode.com/problems/employee-bonus)
 
 ```sql
 WITH t AS
@@ -166,7 +166,7 @@ WHERE sales_id not in
      WHERE name = 'RED')
 ```
 
-# Task [#14 attention-coders-determine-if-three-sides-form-a-triangle-beats-98-54](https://leetcode.com/problems/triangle-judgement/solutions/3570676/attention-coders-determine-if-three-sides-form-a-triangle-beats-98-54)
+# Task [#14 attention-coders-determine-if-three-sides-form-a-triangle-beats-98-54](https://leetcode.com/problems/triangle-judgement)
 
 ```sql
 SELECT *,
@@ -208,7 +208,7 @@ WHERE description != "boring"
 ORDER BY rating DESC;
 ```
 
-# Task [#18 employees-whose-manager-left-the-company](https://leetcode.com/problems/employees-whose-manager-left-the-company/)
+# Task [#18 employees-whose-manager-left-the-company](https://leetcode.com/problems/employees-whose-manager-left-the-company)
 
 ```sql
 SELECT employee_id
@@ -219,4 +219,35 @@ WHERE manager_id IS NOT NULL
     (SELECT employee_id
      FROM Employees)
 ORDER BY employee_id;
+```
+
+# Task [#19 group-sold-products-by-the-date](https://leetcode.com/problems/group-sold-products-by-the-date)
+
+```sql
+SELECT sell_date,
+       count(DISTINCT product) AS num_sold,
+       GROUP_CONCAT(DISTINCT product
+                    ORDER BY product ASC separator ',') AS products
+FROM Activities
+GROUP BY sell_date
+ORDER BY sell_date;
+```
+
+# Task [#20 fix-names-in-a-table](https://leetcode.com/problems/fix-names-in-a-table)
+
+```sql
+SELECT user_id,
+       CONCAT(UPPER(LEFT(name, 1)), LOWER(SUBSTRING(name, 2))) AS name
+FROM Users
+ORDER BY user_id;
+```
+
+# Task [#21 find-followers-count](https://leetcode.com/problems/find-followers-count)
+
+```sql
+SELECT user_id,
+       count(user_id) AS followers_count
+FROM Followers
+GROUP BY user_id
+ORDER BY user_id ASC;
 ```
