@@ -226,7 +226,7 @@ db.orders.aggregate(
 </p>
 </details>
 
-# Task # Orders with user info
+# Task #6 Orders with user info
 // Join orders with user information
 ```mongodb
 db.orders.aggregate([
