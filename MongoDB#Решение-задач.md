@@ -87,7 +87,7 @@ db.products.find(
 </details>
 
 # Task #3 Users with specific skill
-// Find users who have `JavaScript` skill
+// Find users who have JavaScript skill
 ```mongodb
 db.users.find(
   {skills: "JavaScript"},
@@ -262,50 +262,58 @@ db.orders.aggregate([
 }
 ```
 ```
-
+{
+  _id: ObjectId('5f8d1d2fb54764421b7156e8'),
+  total: 939.97,
+  status: 'completed',
+  user: {
+    name: 'Иван Иванов'
+  }
+}
 ```
 ```
-
+{
+  _id: ObjectId('5f8d1d2fb54764421b7156eb'),
+  total: 59.97,
+  status: 'processing',
+  user: {
+    name: 'Дмитрий Васильев'
+  }
+}
+```
+```
+{
+  _id: ObjectId('5f8d1d2fb54764421b7156e9'),
+  total: 29.99,
+  status: 'completed',
+  user: {
+    name: 'Мария Петрова'
+  }
+}
+```
 </p>
 </details>
 
 
-# Task #
+# Task #7 Update operations
+// Increase balance of active users by 10%
 ```mongodb
-
+db.users.updateMany(
+  { isActive: true },
+  { $mul: {balance: 1.1 }}
+)
 ```
 <details><summary>Result</summary>
 <p>
 
 ```
-
+{
+  acknowledged: true,
+  insertedId: null,
+  matchedCount: 4,
+  modifiedCount: 4,
+  upsertedCount: 0
+}
 ```
 </p>
 </details>
-
-# Task #
-```mongodb
-
-```
-<details><summary>Result</summary>
-<p>
-
-```
-
-```
-</p>
-</details>
-
-# Task #
-```mongodb
-
-```
-<details><summary>Result</summary>
-<p>
-
-```
-
-```
-</p>
-</details>
-
